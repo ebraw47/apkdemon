@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import BrandLogo from "@/components/BrandLogo";
 import { BRAND } from "@/lib/brand";
 import { getSiteName } from "@/lib/seo";
 import DownloadButtons from "@/components/landing/DownloadButtons";
@@ -20,22 +20,16 @@ export default function LandingFooter() {
       <div className="mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16">
         <div className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <Link href="/" className="flex items-center gap-2.5">
-              <Image
-                src="/favicon/favicon.svg"
-                alt={`${siteName} mark`}
-                width={40}
-                height={40}
-                className="rounded-lg"
-                unoptimized
-              />
-              <span className="font-display text-xl font-bold text-white">
-                {siteName}
-              </span>
+            <Link
+              href="/"
+              className="inline-flex items-center"
+              aria-label={siteName}
+            >
+              <BrandLogo className="h-12 w-auto max-w-[240px] object-contain object-left" />
             </Link>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
-              Your game universe on Android, iOS, and Mac — charts, imports, and
-              cloud play in one place.
+              Editorial Android APK guides for Pakistan — install paths,
+              permissions, and risk flags on {BRAND.domain}.
             </p>
             <p className="mt-3 text-sm text-muted">
               <a
@@ -57,7 +51,8 @@ export default function LandingFooter() {
 
         <div className="mt-12 flex flex-col gap-4 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-muted">
-            © {year} {siteName}. All rights reserved.
+            © {year} {siteName}. All rights reserved. · Sideload at your own
+            risk · Not affiliated with app developers
           </p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-xs text-muted">
             {legal.map((item) => (

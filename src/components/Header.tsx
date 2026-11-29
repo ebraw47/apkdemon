@@ -1,8 +1,5 @@
-"use client";
-
 import Link from "next/link";
-import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import BrandLogo from "@/components/BrandLogo";
 import CategoryMenu from "@/components/CategoryMenu";
 import MobileNav from "@/components/MobileNav";
 import SearchBar from "@/components/SearchBar";
@@ -20,28 +17,18 @@ interface HeaderProps {
 }
 
 export default function Header({ categories = [] }: HeaderProps) {
-  const prefersReducedMotion = useReducedMotion();
-
   return (
-    <motion.header
-      className="site-header-bg sticky top-0 z-50"
-      initial={prefersReducedMotion ? false : { y: -16, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-5 sm:h-16 sm:px-6">
-        <Link href="/" className="flex min-w-0 items-center gap-2.5">
-          <Image
-            src="/favicon/favicon.svg"
-            alt={`${getSiteName()} mark`}
-            width={36}
-            height={36}
-            className="h-9 w-9 shrink-0 rounded-lg sm:h-9 sm:w-9"
-            unoptimized
+    <header className="site-header-bg sticky top-0 z-50">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5 sm:h-[4.5rem] sm:px-6">
+        <Link
+          href="/"
+          className="flex min-w-0 shrink-0 items-center"
+          aria-label={getSiteName()}
+        >
+          <BrandLogo
+            priority
+            className="h-10 w-auto max-w-[min(58vw,240px)] object-contain object-left sm:h-12 sm:max-w-[280px]"
           />
-          <span className="truncate text-base font-bold tracking-tight text-white sm:text-lg md:text-xl">
-            {getSiteName()}
-          </span>
         </Link>
 
         <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:gap-3 lg:gap-4">
@@ -72,6 +59,6 @@ export default function Header({ categories = [] }: HeaderProps) {
           <MobileNav categories={categories} />
         </div>
       </div>
-    </motion.header>
+    </header>
   );
 }

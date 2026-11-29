@@ -59,8 +59,34 @@ function iconShellClass(id: string) {
 }
 
 interface DownloadButtonsProps {
-  layout?: "hero" | "compact";
+  layout?: "hero" | "compact" | "items";
   className?: string;
+}
+
+function HeroPlatformLink({
+  platform,
+}: {
+  platform: (typeof DOWNLOAD_PLATFORMS)[number];
+}) {
+  return (
+    <Link
+      id={`download-${platform.id}`}
+      href={platform.href}
+      className="group flex items-center gap-3 rounded-2xl border border-white/20 bg-white/5 px-4 py-3.5 text-left text-white backdrop-blur-sm transition-colors hover:border-accent/70 hover:bg-white/10"
+    >
+      <span className={iconShellClass(platform.id)}>
+        <PlatformIcon id={platform.id} />
+      </span>
+      <span className="min-w-0">
+        <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-white/55">
+          Get for
+        </span>
+        <span className="block truncate text-sm font-bold text-white">
+          {platform.label}
+        </span>
+      </span>
+    </Link>
+  );
 }
 
 export default function DownloadButtons({
@@ -90,6 +116,16 @@ export default function DownloadButtons({
     );
   }
 
+  if (layout === "items") {
+    return (
+      <>
+        {DOWNLOAD_PLATFORMS.map((platform) => (
+          <HeroPlatformLink key={platform.id} platform={platform} />
+        ))}
+      </>
+    );
+  }
+
   return (
     <div
       className={`grid w-full max-w-3xl grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 ${className}`}
@@ -97,23 +133,7 @@ export default function DownloadButtons({
       aria-label="Download for your platform"
     >
       {DOWNLOAD_PLATFORMS.map((platform) => (
-        <Link
-          key={platform.id}
-          href={platform.href}
-          className="group flex items-center gap-3 rounded-2xl border border-white/20 bg-white/5 px-4 py-3.5 text-left text-white backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-accent/70 hover:bg-white/10"
-        >
-          <span className={iconShellClass(platform.id)}>
-            <PlatformIcon id={platform.id} />
-          </span>
-          <span className="min-w-0">
-            <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-white/55">
-              Get for
-            </span>
-            <span className="block truncate text-sm font-bold text-white">
-              {platform.label}
-            </span>
-          </span>
-        </Link>
+        <HeroPlatformLink key={platform.id} platform={platform} />
       ))}
     </div>
   );

@@ -1,8 +1,9 @@
 export const easeOut = [0.22, 1, 0.36, 1] as const;
 
 export const fadeInUp = {
-  hidden: { opacity: 0, y: 24 },
-  visible: { opacity: 1, y: 0 },
+  // Prefer transform so the GPU can composite without layout/paint work.
+  hidden: { opacity: 0, transform: "translate3d(0, 24px, 0)" },
+  visible: { opacity: 1, transform: "translate3d(0, 0, 0)" },
 };
 
 export const fadeIn = {

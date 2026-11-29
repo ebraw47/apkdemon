@@ -1,42 +1,27 @@
-"use client";
-
 import Link from "next/link";
-import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import BrandLogo from "@/components/BrandLogo";
 import SearchBar from "@/components/SearchBar";
 import { getSiteName } from "@/lib/seo";
 
 const links = [
-  { href: "#android-games", label: "Android" },
   { href: "/games", label: "Games" },
+  { href: "/apps", label: "Apps" },
   { href: "/blog", label: "Guides" },
   { href: "#faq", label: "FAQ" },
 ];
 
 export default function LandingHeader() {
-  const prefersReducedMotion = useReducedMotion();
   const siteName = getSiteName();
 
   return (
-    <motion.header
-      className="absolute inset-x-0 top-0 z-50"
-      initial={prefersReducedMotion ? false : { y: -12, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-    >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:h-18 sm:px-6">
-        <Link href="/" className="flex min-w-0 items-center gap-2.5">
-          <Image
-            src="/favicon/favicon.svg"
-            alt={`${siteName} mark`}
-            width={36}
-            height={36}
-            className="h-9 w-9 rounded-lg"
-            unoptimized
-          />
-          <span className="truncate font-display text-lg font-bold tracking-tight text-white sm:text-xl">
-            {siteName}
-          </span>
+    <header className="absolute inset-x-0 top-0 z-50">
+      <div className="mx-auto flex h-[4.25rem] max-w-6xl items-center justify-between gap-4 px-5 sm:h-20 sm:px-6">
+        <Link
+          href="/"
+          className="flex min-w-0 shrink-0 items-center"
+          aria-label={siteName}
+        >
+          <BrandLogo className="h-11 w-auto max-w-[min(58vw,260px)] object-contain object-left sm:h-14 sm:max-w-[320px]" />
         </Link>
 
         <div className="flex min-w-0 flex-1 items-center justify-end gap-2 sm:gap-3">
@@ -80,6 +65,6 @@ export default function LandingHeader() {
           </Link>
         </div>
       </div>
-    </motion.header>
+    </header>
   );
 }

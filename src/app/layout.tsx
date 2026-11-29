@@ -1,12 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource/manrope/400.css";
-import "@fontsource/manrope/600.css";
-import "@fontsource/manrope/700.css";
-import "@fontsource/space-grotesk/500.css";
-import "@fontsource/space-grotesk/700.css";
 import JsonLd from "@/components/JsonLd";
 import ScrollTopBottom from "@/components/ScrollTopBottom";
 import SiteChatbotLoader from "@/components/SiteChatbotLoader";
+import { manrope, spaceGrotesk } from "@/lib/fonts";
 import { buildSiteMetadata, getSiteDescription, getSiteTitle } from "@/lib/seo";
 import { buildSiteGraph } from "@/lib/schema/builders";
 import "./globals.css";
@@ -28,7 +24,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-PK" className="h-full antialiased">
+    <html
+      lang="en-PK"
+      className={`h-full antialiased ${manrope.variable} ${spaceGrotesk.variable}`}
+    >
       <body className="flex min-h-full flex-col overflow-x-hidden bg-background-top font-sans text-body">
         <JsonLd data={buildSiteGraph()} />
         {children}

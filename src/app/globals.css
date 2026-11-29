@@ -38,9 +38,10 @@
   --color-accent-bright: var(--accent-bright);
   --color-accent-dim: var(--accent-dim);
   --color-ink: var(--ink);
-  --font-sans: "Manrope", ui-sans-serif, sans-serif;
-  --font-display: "Space Grotesk", "Manrope", ui-sans-serif, sans-serif;
-  --font-body: "Manrope", ui-sans-serif, sans-serif;
+  --font-sans: var(--font-manrope), ui-sans-serif, sans-serif;
+  --font-display: var(--font-space-grotesk), var(--font-manrope), ui-sans-serif,
+    sans-serif;
+  --font-body: var(--font-manrope), ui-sans-serif, sans-serif;
 }
 
 body {

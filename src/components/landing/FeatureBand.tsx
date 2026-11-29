@@ -5,23 +5,22 @@ interface FeatureBandProps {
   eyebrow: string;
   title: string;
   description: string;
-  visual: "platforms" | "import" | "cloud" | "charts";
+  visual: "guides" | "install" | "wallets" | "updates";
   reverse?: boolean;
 }
 
 const visualStyles: Record<FeatureBandProps["visual"], string> = {
-  platforms:
-    "from-cyan-500/30 via-emerald-400/10 to-transparent",
-  import: "from-amber-400/25 via-orange-500/10 to-transparent",
-  cloud: "from-sky-400/25 via-teal-400/10 to-transparent",
-  charts: "from-lime-400/30 via-emerald-500/10 to-transparent",
+  guides: "from-accent/30 via-emerald-400/10 to-transparent",
+  install: "from-amber-400/25 via-orange-500/10 to-transparent",
+  wallets: "from-sky-400/25 via-teal-400/10 to-transparent",
+  updates: "from-lime-400/30 via-emerald-500/10 to-transparent",
 };
 
 const visualLabels: Record<FeatureBandProps["visual"], string> = {
-  platforms: "Steam · EPIC",
-  import: "PC · Retro",
-  cloud: "Cloud Play",
-  charts: "Top Charts",
+  guides: "Editorial guides",
+  install: "Install steps",
+  wallets: "PK wallets",
+  updates: "Kept current",
 };
 
 export default function FeatureBand({
@@ -53,9 +52,7 @@ export default function FeatureBand({
           </p>
         </div>
 
-        <div
-          className={`relative overflow-hidden rounded-[2rem] border border-white/10 bg-surface min-h-[16rem] sm:min-h-[20rem]`}
-        >
+        <div className="relative min-h-[16rem] overflow-hidden rounded-[2rem] border border-white/10 bg-surface sm:min-h-[20rem]">
           <div
             className={`absolute inset-0 bg-gradient-to-br ${visualStyles[visual]}`}
           />
@@ -65,9 +62,6 @@ export default function FeatureBand({
               {visualLabels[visual]}
             </div>
             <div className="h-28 w-28 rounded-[1.75rem] border border-white/20 bg-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur sm:h-36 sm:w-36" />
-            <p className="max-w-[14rem] text-center text-sm text-white/70">
-              Visual stage — swap in product art when assets are ready.
-            </p>
           </div>
         </div>
       </div>

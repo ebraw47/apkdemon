@@ -8,7 +8,7 @@ import FeatureBand from "@/components/landing/FeatureBand";
 import FadeIn from "@/components/motion/FadeIn";
 import { StaggerContainer, StaggerItem } from "@/components/motion/Stagger";
 import { BRAND } from "@/lib/brand";
-import { getPosts, getFeaturedImage, cleanExcerpt } from "@/lib/posts";
+import { getPosts, getFeaturedImage } from "@/lib/posts";
 
 export default async function HomePage() {
   const androidGames = await getPosts({ categories: "games", per_page: 12 });
@@ -18,14 +18,14 @@ export default async function HomePage() {
       <LandingHeader />
 
       <main className="flex-1">
-        {/* Hero — full-bleed controller visual + brand / CTA */}
         <section className="relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-24 sm:pt-28 md:min-h-[92vh] md:pt-32">
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
             <Image
-              src="/images/landing/hero-controller.jpg"
+              src="/images/landing/hero-controller.webp"
               alt=""
               fill
               priority
+              fetchPriority="high"
               sizes="100vw"
               className="object-cover object-center"
             />
@@ -34,22 +34,54 @@ export default async function HomePage() {
           </div>
 
           <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-16 text-center sm:px-6 sm:pb-20 md:pb-24">
-            <FadeIn>
-              <p className="font-display text-sm font-semibold uppercase tracking-[0.28em] text-accent-bright sm:text-base">
-                {BRAND.name}
-              </p>
-              <h1 className="mx-auto mt-5 max-w-4xl font-display text-[2.35rem] font-bold leading-[1.05] tracking-tight text-white drop-shadow-[0_8px_32px_rgba(0,0,0,0.55)] sm:text-5xl md:text-6xl lg:text-[4.25rem]">
-                Play AAA games across devices
-              </h1>
-              <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg md:text-xl">
-                Your library on phone and Mac — Android, iOS, and desktop in one
-                hub.
-              </p>
-            </FadeIn>
+            <div className="mx-auto flex justify-center">
+              <Image
+                src="/images/brand/apkdemon-logo-hero-fiery.webp"
+                alt={BRAND.name}
+                width={800}
+                height={409}
+                priority
+                sizes="(max-width: 640px) 280px, (max-width: 1024px) 420px, 520px"
+                className="h-auto w-[min(86vw,520px)] object-contain drop-shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
+              />
+            </div>
+            <h1 className="mx-auto mt-5 max-w-4xl font-display text-[2.35rem] font-bold leading-[1.05] tracking-tight text-white drop-shadow-[0_8px_32px_rgba(0,0,0,0.55)] sm:text-5xl md:text-6xl lg:text-[4.25rem]">
+              Android APK guides for Pakistan
+            </h1>
+            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg md:text-xl">
+              Clear install steps, wallet notes, and risk flags before you
+              sideload — Android, iOS, Mac, and desktop paths in one place.
+            </p>
 
-            <FadeIn delay={0.12} className="mt-10 flex justify-center" id="download">
+            <div
+              className="mt-8 flex w-full max-w-3xl flex-col items-stretch gap-3 sm:mx-auto"
+              id="download"
+            >
               <DownloadButtons />
-            </FadeIn>
+              <Link
+                href="/games"
+                className="group flex items-center justify-center gap-3 rounded-2xl border border-white/20 bg-white/5 px-4 py-3.5 text-white backdrop-blur-sm transition-colors hover:border-accent/70 hover:bg-white/10"
+              >
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-black/30 text-white">
+                  <svg
+                    className="h-5 w-5"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden
+                  >
+                    <path d="M21 6H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h7.5l1.1 1.65a1 1 0 0 0 1.66.03L15.5 18H21a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1ZM8 14.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm1.5-3a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm3.5 1.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm3.25-.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Zm1.75 1.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z" />
+                  </svg>
+                </span>
+                <span className="min-w-0 text-left">
+                  <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-white/55">
+                    Browse
+                  </span>
+                  <span className="block text-sm font-bold text-white">
+                    Games & categories
+                  </span>
+                </span>
+              </Link>
+            </div>
           </div>
         </section>
 
@@ -61,13 +93,14 @@ export default async function HomePage() {
           <div className="mx-auto max-w-6xl px-5 sm:px-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="section-label">Android</p>
+                <p className="section-label">Latest guides</p>
                 <h2 className="mt-2 font-display text-3xl font-bold text-white sm:text-4xl">
                   Android games
                 </h2>
                 <p className="mt-3 max-w-xl text-body">
-                  Editorial APK guides for Android — install steps, wallets, and
-                  what to check before you sideload.
+                  Fresh APK walkthroughs — what the app shows after install,
+                  how deposits look today, and what to check before you tap
+                  Download.
                 </p>
               </div>
               <Link
@@ -81,67 +114,41 @@ export default async function HomePage() {
             {androidGames.length === 0 ? (
               <p className="mt-10 text-muted">No Android games published yet.</p>
             ) : (
-              <StaggerContainer className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              <StaggerContainer className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 md:grid-cols-4 lg:grid-cols-6">
                 {androidGames.map((post) => {
                   const featured = getFeaturedImage(post);
-                  const excerpt = cleanExcerpt(post.excerpt);
+                  const label =
+                    post.title.match(/^(.+?)\s+APK\b/i)?.[1]?.trim() ||
+                    post.slug.toUpperCase();
                   return (
                     <StaggerItem key={post.slug}>
-                      <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border bg-surface/80 transition hover:border-accent">
-                        <Link
-                          href={`/${post.slug}`}
-                          className="relative flex aspect-[16/10] items-center justify-center bg-surface-raised p-6"
-                        >
+                      <Link
+                        href={`/${post.slug}`}
+                        className="group flex h-full flex-col items-center rounded-2xl border border-border bg-surface/80 p-3 text-center transition hover:border-accent sm:p-4"
+                      >
+                        <div className="relative flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl bg-surface-raised sm:h-24 sm:w-24">
                           {featured ? (
-                            <div className="relative h-full max-h-[11rem] w-auto max-w-[11rem] aspect-square overflow-hidden rounded-2xl">
-                              <Image
-                                src={featured.url}
-                                alt={featured.alt}
-                                fill
-                                className="object-cover transition duration-300 group-hover:scale-[1.02]"
-                                sizes="176px"
-                              />
-                            </div>
-                          ) : null}
-                        </Link>
-                        <div className="flex flex-1 flex-col p-5">
-                          <Link href={`/${post.slug}`}>
-                            <h3 className="font-display text-lg font-semibold text-white transition group-hover:text-accent-bright">
-                              {post.title}
-                            </h3>
-                          </Link>
-                          {excerpt ? (
-                            <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-body">
-                              {excerpt}
-                            </p>
-                          ) : null}
-                          <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-                            <Link
-                              href={`/${post.slug}`}
-                              className="text-sm font-semibold text-accent-bright transition hover:text-white"
-                            >
-                              Open guide →
-                            </Link>
-                            {post.downloadUrl ? (
-                              <Link
-                                href={`/${post.slug}`}
-                                aria-label={post.downloadLabel || "Download APK"}
-                                title={post.downloadLabel || "Download APK"}
-                                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-accent text-ink shadow-[0_8px_20px_rgba(52,211,153,0.35)] transition hover:scale-105 hover:bg-accent-bright"
-                              >
-                                <svg
-                                  className="h-4 w-4"
-                                  viewBox="0 0 24 24"
-                                  fill="currentColor"
-                                  aria-hidden
-                                >
-                                  <path d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42L11 13.59V4a1 1 0 0 1 1-1ZM5 18a1 1 0 0 1 1 1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z" />
-                                </svg>
-                              </Link>
-                            ) : null}
-                          </div>
+                            <Image
+                              src={featured.url}
+                              alt={featured.alt || label}
+                              width={96}
+                              height={96}
+                              className="h-full w-full object-contain p-1.5 transition duration-300 group-hover:scale-[1.04]"
+                              sizes="96px"
+                            />
+                          ) : (
+                            <span className="text-xs font-bold text-muted">
+                              {label.slice(0, 2)}
+                            </span>
+                          )}
                         </div>
-                      </article>
+                        <h3 className="mt-3 line-clamp-2 text-sm font-semibold leading-snug text-white transition group-hover:text-accent-bright">
+                          {label}
+                        </h3>
+                        <span className="mt-1 text-[11px] font-medium text-muted transition group-hover:text-accent-bright">
+                          Guide
+                        </span>
+                      </Link>
                     </StaggerItem>
                   );
                 })}
@@ -152,30 +159,30 @@ export default async function HomePage() {
 
         <div id="features">
           <FeatureBand
-            eyebrow="Libraries"
-            title="Steam & EPIC, fully connected"
-            description="One home for top-tier catalogs. Sync titles you already own and keep everything easy to find."
-            visual="platforms"
+            eyebrow="What we publish"
+            title="Original APK guides — not copy-paste listings"
+            description="Each page walks the install path, first-run screens, and the catches that matter in Pakistan: permissions, account walls, and when a wallet tile is under maintenance."
+            visual="guides"
           />
           <FeatureBand
-            eyebrow="Import"
-            title="PC games & retro, one-tap import"
-            description="Bring blockbusters and classics with you. Carry the games you love without rebuilding a library from scratch."
-            visual="import"
+            eyebrow="Before you install"
+            title="Sideload with a clear checklist"
+            description="Unknown-apps prompts, package context, and what to verify before you open a third-party APK. Prefer the download control on the guide — avoid random chat files."
+            visual="install"
             reverse
           />
           <FeatureBand
-            eyebrow="Cloud"
-            title="No heavy download — play from the cloud"
-            description="Skip long installs and storage anxiety. Tap in and stream when you want instant play."
-            visual="cloud"
+            eyebrow="Payments"
+            title="JazzCash, Easypaisa, USDT — when the app shows them"
+            description="We only document payment rails that appear in the live app. If EasyPaisa is greyed out and USDT is live, the guide says so."
+            visual="wallets"
           />
           <FeatureBand
-            id="charts"
-            eyebrow="Discover"
-            title="Fresh charts, hot games on demand"
-            description="See what’s trending at a glance. Find the next title fast and end the “what should I play?” loop."
-            visual="charts"
+            id="updates"
+            eyebrow="Kept honest"
+            title="Pages get refreshed when the flow changes"
+            description="APK versions, deposit screens, and promo codes move. When something breaks or a rail returns from maintenance, we update the walkthrough."
+            visual="updates"
             reverse
           />
         </div>
@@ -183,24 +190,24 @@ export default async function HomePage() {
         <FadeIn as="section" className="border-t border-border py-16 sm:py-20">
           <div className="mx-auto max-w-6xl px-5 sm:px-6">
             <div className="text-center">
-              <p className="section-label">Why players stay</p>
+              <p className="section-label">Why APK Demon</p>
               <h2 className="mt-3 font-display text-3xl font-bold text-white sm:text-4xl">
-                Built for every screen you carry
+                Built for readers who sideload carefully
               </h2>
             </div>
             <StaggerContainer className="mt-12 grid gap-6 sm:grid-cols-3">
               {[
                 {
-                  title: "Cross-device",
-                  body: "Move between Android, iOS, and Mac without learning a new home screen each time.",
+                  title: "Pakistan-first notes",
+                  body: "+92 signup, local wallets, and Urdu/English support tips when the app offers them — not generic global blurbs.",
                 },
                 {
-                  title: "Clear downloads",
-                  body: "Android APK, Google Play, iOS, and Mac — four obvious doors, no scavenger hunt.",
+                  title: "Risk flags up front",
+                  body: "18+ where required, no earnings promises, and a clear line: we document apps — we do not operate them or hold funds.",
                 },
                 {
-                  title: "Guides when you need them",
-                  body: "Editorial install notes stay one tap away in Guides for sideload and first-run help.",
+                  title: "Guides you can finish",
+                  body: "Install steps, deposit/withdraw screens, FAQ, and a single primary download CTA so you are not hunting links.",
                 },
               ].map((item) => (
                 <StaggerItem
@@ -227,8 +234,8 @@ export default async function HomePage() {
               Ready when you are
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-body">
-              Download {BRAND.name} for the device in your hand — then open
-              charts, imports, or cloud play.
+              Get {BRAND.name} for Android, Google Play, iOS, or Mac — then open
+              the guides for install steps and wallet notes.
             </p>
             <div className="mt-8 flex justify-center">
               <DownloadButtons />

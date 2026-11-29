@@ -11,9 +11,10 @@ export default function AnimatedOrbs() {
 
   return (
     <motion.div
-      className="absolute -right-32 top-1/4 h-80 w-80 rounded-full bg-amber-500/10 blur-3xl"
-      animate={{ opacity: [0.2, 0.35, 0.2] }}
+      className="absolute -right-32 top-1/4 h-80 w-80 rounded-full bg-accent/10 blur-3xl will-change-transform"
+      animate={{ opacity: [0.2, 0.35, 0.2], scale: [1, 1.06, 1] }}
       transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+      style={{ transform: "translateZ(0)" }}
     />
   );
 }

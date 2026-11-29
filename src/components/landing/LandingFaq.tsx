@@ -7,37 +7,36 @@ const faqs = [
   {
     question: "What is APK Demon?",
     answer:
-      "APK Demon is a cross-device game hub for Android, iOS, and Mac. Browse charts, import titles, and jump into cloud play from one clean home screen.",
+      "APK Demon is an independent editorial site on apkdemon.com.pk. We write Android APK install guides for apps and games that people in Pakistan actually search for — with install steps, permission notes, and payment caveats when they matter.",
   },
   {
-    question: "Is APK Demon free?",
+    question: "Do you host or sell APK files?",
     answer:
-      "Yes. Core browsing and install guides stay free. Cloud or premium features may need a stable connection and an account when enabled.",
+      "No. We publish guides and link to referral or official download paths when available. We are not an app store, and we do not operate the apps we cover.",
   },
   {
-    question: "Which devices are supported?",
+    question: "Are the guides free to read?",
     answer:
-      "Android phones and tablets, iPhone and iPad, and Mac. Use the download row to pick the build for your device.",
+      "Yes. Browsing guides on APK Demon is free. Some third-party apps may ask for accounts, deposits, or subscriptions after you install — that is between you and that app.",
   },
   {
-    question: "Do you support controllers and touch?",
+    question: "Is sideloading safe?",
     answer:
-      "Yes. Touch controls work out of the box on mobile, and controller input is supported where the game and platform allow it.",
+      "Sideloading always carries risk. Prefer the download control on our guide page, read permission prompts, and avoid random WhatsApp APKs. Install unknown apps only from a source you trust.",
   },
   {
-    question: "Can I play PC-style games?",
+    question: "Why do some guides mention JazzCash, Easypaisa, or USDT?",
     answer:
-      "Where available, import and cloud options let you reach larger titles without filling local storage. Availability depends on the title and your network.",
+      "Only when that app actually shows those rails. We document what the wallet screen displays at the time of writing — including maintenance badges — so you are not guessing from another site’s screenshot.",
   },
   {
-    question: "Do I need the internet?",
+    question: "Do you guarantee earnings from games?",
     answer:
-      "Local installs can run offline once downloaded. Cloud play and live charts need a stable connection.",
+      "No. Real-money and casino-style titles are entertainment with risk. We never promise profits. Adults only where required — see our Responsible Gaming page.",
   },
   {
-    question: "How do I get started?",
-    answer:
-      "Choose Android, Google Play, iOS, or Mac from the download buttons, install, and open APK Demon to start browsing.",
+    question: "How do I report a broken step or outdated page?",
+    answer: `Email ${BRAND.email} with the guide URL and what changed on your screen. We refresh pages when install flows or payment rails move.`,
   },
 ];
 
@@ -52,7 +51,7 @@ export default function LandingFaq() {
           FAQ
         </h2>
         <p className="mt-3 text-body">
-          Questions first. Email{" "}
+          Short answers about the desk. Email{" "}
           <a
             href={`mailto:${BRAND.email}`}
             className="font-medium text-accent-bright hover:text-white"
