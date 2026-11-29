@@ -1,0 +1,44 @@
+export const BRAND = {
+  name: "APK Demon",
+  shortName: "APK Demon",
+  domain: "apkdemon.com.pk",
+  url: "https://apkdemon.com.pk",
+  wwwUrl: "https://www.apkdemon.com.pk",
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "contact@apkdemon.com.pk",
+  title: "APK Demon | Play Across Android, iOS & Mac",
+  description:
+    "APK Demon is your cross-device game hub — charts, imports, and cloud play on Android, iOS, and Mac.",
+  locale: "en-PK",
+  language: "English",
+  region: "Pakistan",
+  userAgent: "APKDemon-NextJS/1.0",
+  foundingLocation: "Pakistan",
+} as const;
+
+function looksLikeEmail(value: string | undefined): boolean {
+  return Boolean(value && value.includes("@"));
+}
+
+export function getBrandName(): string {
+  const fromEnv = process.env.NEXT_PUBLIC_SITE_NAME?.trim();
+  if (!fromEnv || looksLikeEmail(fromEnv)) {
+    return BRAND.name;
+  }
+  return fromEnv;
+}
+
+export function getBrandDomain(): string {
+  return BRAND.domain;
+}
+
+export function getBrandUrl(): string {
+  return process.env.NEXT_PUBLIC_SITE_URL ?? BRAND.url;
+}
+
+export function getBrandTitle(): string {
+  return process.env.NEXT_PUBLIC_SITE_TITLE ?? BRAND.title;
+}
+
+export function getBrandDescription(): string {
+  return process.env.NEXT_PUBLIC_SITE_DESCRIPTION ?? BRAND.description;
+}

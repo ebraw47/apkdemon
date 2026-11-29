@@ -1,0 +1,167 @@
+---
+name: apk-content-writing
+description: >-
+  Writes SEO APK/game download articles from a keyword only, using the ranked
+  Google APK article structure (Additional Info box, hook intro, Contents,
+  features, pros/cons, install steps, FAQ, closing CTA). Use when the user
+  gives a keyword/title like "2JBET", "Ben 10 APK", "write article", "write
+  content", "APK guide", or asks to draft a post for apkdemon.com.pk.
+---
+
+# APK Content Writing Skill
+
+When the user provides **only a keyword** (or keyword + a few facts), write a full APK/game guide that matches ranked Google APK pages (Ben 10 / NusaSlots / JKTWIN / LuckyMino / JKT8 / R789 / 888 Casino / JILI style).
+
+## Workflow
+
+1. Read this skill fully before writing.
+2. Infer app name, category, and angle from the keyword.
+3. If facts are missing (version, size, package, Android req, update date), invent **plausible** store-style values and keep them consistent in the Additional Info box and body — or ask only if the user said “use real data only”.
+4. Prefer packaging as `content/posts/<slug>.md` for this repo when the user is building a site post (YAML frontmatter + markdown). Otherwise deliver clean markdown.
+5. For real-money / casino keywords: include **18+**, deposits/withdrawals notes, and responsible-play line. Do not invent guaranteed earnings.
+6. Keep **one primary download CTA** (frontmatter `downloadUrl` or a single Download heading). Avoid sprinkling extra outbound URLs in the body unless the user provides them.
+
+## Hard structure (follow in order)
+
+Use this skeleton. Section titles may be lightly renamed to fit the keyword, but **order and job of each block must stay**.
+
+```markdown
+# {Name} APK v{version}
+{Developer / studio line}
+
+{One-line hook under the title}
+
+## Download
+Download APK ({size})
+
+## Screenshots
+(Placeholder captions — 4–8 “{Name} screenshot” lines if no images yet)
+
+## Additional Info
+| Field | Value |
+| Name | {Name} |
+| Package Name | com.{slug} |
+| Category | {Action|Card|Casino|…} |
+| Version | {x.y} |
+| Size | {NN MB} |
+| Requires Android | {N.N and up} |
+| Last Updated | {Month DD, YYYY} |
+
+## Intro hook (2–4 short paragraphs)
+- Relatable opener + what the app is
+- Who it’s for (Pakistan / Android when relevant)
+- Soft CTA: download / explore today
+
+## Contents
+Use a stylish TOC nav (not a plain bullet list):
+
+```html
+<nav class="post-toc" aria-label="Table of contents">
+  <p class="post-toc-label">Contents</p>
+  <ol class="post-toc-list">
+    <li><a href="#slug-matching-h2">Section title</a></li>
+  </ol>
+</nav>
+```
+
+Anchor `href`s must match auto-generated H2 ids (slugified heading text).
+
+## What is {Name}? / About
+- Clear definition
+- Core loop / mission
+- Why this APK version matters on mobile
+
+## Story / What’s inside / Highlights / Key features
+Pick ONE primary pattern that fits the keyword:
+
+**A – Story + Features (action/adventure)**
+- Storyline section
+- Numbered Key Features (6–8)
+- Characters / modes if relevant
+
+**B – Casino / social slots**
+- What’s Inside / Highlights (bullets with bold lead-ins)
+- The Good and the Bad (Pros / Cons)
+- Privacy and Security (short)
+
+**C – Licensed real-money**
+- Reviewed-style about blurb
+- Key features (slots, live, banking, responsible tools)
+- Important notes (18+, verification, regional limits)
+- How to use on Android (numbered)
+
+## Getting the most out of {Name} (optional but preferred)
+5 practical tips / habits
+
+## How to Install {Name} APK
+Numbered steps:
+1. Tap Download APK on this page
+2. Enable Install unknown apps / Unknown Sources
+3. Open the file in Downloads
+4. Install
+5. Open app and register / play
+
+## FAQ / Common Questions
+5–7 Q&As (free? offline? safe? deposits? unlocks? platforms?)
+
+## Closing CTA
+Worth the download? / Bottom line / Must-try — end with clear download nudge
+```
+
+## Voice & SEO rules (from ranked samples)
+
+- Conversational, scannable, **short paragraphs**
+- Keyword naturally in H1, first 100 words, one H2, FAQ, and closing
+- Bold lead-ins on feature bullets: `**Feature name:** explanation`
+- Light first-person OK (“in my experience”, “I tested this”) — don’t overdo
+- Pros/cons when the niche is casual casino/slots
+- No keyword stuffing; no fake “guaranteed win” claims
+- Target roughly **900–1400 words** unless user asks otherwise
+
+## APK Demon frontmatter (when saving a post)
+
+```yaml
+---
+title: "{Name} APK Download for Android — {benefit} in Pakistan"
+slug: "{slug}"
+date: YYYY-MM-DD
+modified: YYYY-MM-DD
+excerpt: "{1–2 sentence SEO excerpt}"
+categories: [games, casino-games]  # or action / card as fits
+featuredImage: /images/posts/{slug}/logo.webp
+featuredImageAlt: "{Name} app logo"
+downloadUrl: "{user referral or official link}"
+downloadLabel: "Download {Name} APK"
+appVersion: "x.y.z"
+appSize: "NN MB"
+appRequires: "Android N.N+"
+appPlatform: Android
+depositSummary: "{one line for chatbot — if real-money}"
+withdrawSummary: "{one line for chatbot — if real-money}"
+seoTitle: "{Name} APK Download for Android Pakistan | APK Demon"
+seoDescription: "{≤160 chars}"
+focusKeyword: "{keyword} apk"
+richSnippet: howto
+author: APK Demon
+---
+```
+
+Also set `heroTheme: gold` + cover image only when the user supplies brand art.
+
+## Research checklist before drafting
+
+- [ ] Keyword → slug, display name, category
+- [ ] Version / size / Android / package (given or plausible)
+- [ ] Download / referral URL (use placeholder only if missing)
+- [ ] Deposit/withdraw reality (USDT, JazzCash maintenance, etc.) if casino
+- [ ] 18+ note if real-money
+
+## Output
+
+1. Write the full article in the structure above.
+2. If in this repo and user wants a post: create/update `content/posts/{slug}.md`.
+3. Reminder: chatbot auto-reads new posts — optional `depositSummary` / `withdrawSummary` improve answers.
+
+## Extra detail
+
+For expanded section examples distilled from the sample articles, see [reference.md](reference.md).

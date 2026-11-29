@@ -1,0 +1,39 @@
+DoubleDown Casino — Mac app + Chrome Install guide
+==================================================
+
+Only use the buttons on the APK Demon guide (Play Now / Download Mac App).
+
+A) Best option: Chrome Install app (no Gatekeeper warning)
+----------------------------------------------------------
+1. Click Play Now on the guide.
+2. Address bar → Install icon (monitor + arrow).
+3. Install app → Next → Install into Chrome Apps.
+4. Open from Launchpad / Applications → Chrome Apps.
+
+B) Download Mac App zip
+-----------------------
+1. Click Download Mac App → unzip DoubleDown-Casino-Mac.app.zip.
+2. Open DoubleDown Casino.app.
+
+If macOS shows: “DoubleDown Casino” Not Opened
+(Apple could not verify… Move to Trash / Done)
+
+1. Click Done (not Move to Trash).
+2. Open System Settings → Privacy & Security.
+3. Find the DoubleDown Casino message → Open Anyway.
+4. Confirm Open.
+
+Or in Finder: right-click the app → Open → Open.
+After the first allow, normal double-click works.
+The app only opens your referral invite in Google Chrome.
+
+Manage / uninstall Chrome web apps
+----------------------------------
+Chrome → More → Cast, save, and share → Manage apps…
+
+Notes
+-----
+• Adults 21+ · free social casino · not real-money gambling.
+• Keep optional Chip Shop purchases inside a set budget.
+
+Guide path: /doubledowncasino
