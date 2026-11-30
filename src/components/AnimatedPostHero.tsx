@@ -19,12 +19,15 @@ export type AppFacts = {
 export type HeroTheme =
   | "default"
   | "gold"
+  | "amber"
   | "green"
   | "lime"
   | "blue"
+  | "azure"
   | "pink"
   | "orange"
   | "maroon"
+  | "purple"
   | "teal"
   | "brown";
 
@@ -62,55 +65,70 @@ function HeroStars({
   accent?:
     | "default"
     | "gold"
+    | "amber"
     | "green"
     | "lime"
     | "blue"
+    | "azure"
     | "pink"
     | "orange"
     | "maroon"
+    | "purple"
     | "teal"
     | "brown";
 }) {
   const filled =
     accent === "gold"
       ? "#ffea31"
-      : accent === "green"
-        ? "#00c853"
-        : accent === "lime"
-          ? "#90d850"
-          : accent === "blue"
-            ? "#2f9bff"
-            : accent === "pink"
-              ? "#e85a9b"
-              : accent === "orange"
-                ? "#ff9a4a"
-                : accent === "maroon"
-                  ? "#e8b84a"
-                  : accent === "teal"
-                    ? "#7aa3b5"
-                    : accent === "brown"
-                      ? "#f8a800"
-                      : "#fbbc04";
+      : accent === "amber"
+        ? "#e0a828"
+        : accent === "green"
+          ? "#00c853"
+          : accent === "lime"
+            ? "#90d850"
+            : accent === "blue"
+              ? "#2f9bff"
+              : accent === "azure"
+                ? "#2a8cbc"
+                : accent === "pink"
+                  ? "#e85a9b"
+                  : accent === "orange"
+                    ? "#ff9a4a"
+                    : accent === "maroon"
+                      ? "#e8b84a"
+                      : accent === "purple"
+                        ? "#f0d898"
+                        : accent === "teal"
+                          ? "#7aa3b5"
+                          : accent === "brown"
+                            ? "#f8a800"
+                            : "#fbbc04";
   const empty =
     accent === "gold"
       ? "#4a4030"
-      : accent === "green"
-        ? "#1a3324"
-        : accent === "lime"
-          ? "#1a2410"
-          : accent === "blue"
-            ? "#1a2a40"
-            : accent === "pink"
-              ? "#2a1820"
-              : accent === "orange"
-                ? "#2a2418"
-                : accent === "maroon"
-                  ? "#2a1218"
-                  : accent === "teal"
-                    ? "#1a3038"
-                    : accent === "brown"
-                      ? "#2a1810"
-                      : "#5f6368";
+      : accent === "amber"
+        ? "#2a2210"
+        : accent === "green"
+          ? "#1a3324"
+          : accent === "lime"
+            ? "#1a2410"
+            : accent === "blue"
+              ? "#1a2a40"
+              : accent === "azure"
+                ? "#1a2a38"
+                : accent === "pink"
+                  ? "#2a1820"
+                  : accent === "orange"
+                    ? "#2a2418"
+                    : accent === "maroon"
+                      ? "#2a1218"
+                      : accent === "purple"
+                        ? "#2a2448"
+                        : accent === "teal"
+                          ? "#1a3038"
+                          : accent === "brown"
+                            ? "#2a1810"
+                            : "#5f6368";
   const key = accent === "default" ? "d" : accent[0];
 
   return (
@@ -158,12 +176,15 @@ export default function AnimatedPostHero({
 }: AnimatedPostHeroProps) {
   const prefersReducedMotion = useReducedMotion();
   const isGold = theme === "gold";
+  const isAmber = theme === "amber";
   const isGreen = theme === "green";
   const isLime = theme === "lime";
   const isBlue = theme === "blue";
+  const isAzure = theme === "azure";
   const isPink = theme === "pink";
   const isOrange = theme === "orange";
   const isMaroon = theme === "maroon";
+  const isPurple = theme === "purple";
   const isTeal = theme === "teal";
   const isBrown = theme === "brown";
   const hasCover = Boolean(coverImage);
@@ -212,23 +233,29 @@ export default function AnimatedPostHero({
             accent={
               isGold
                 ? "gold"
-                : isGreen
-                  ? "green"
-                  : isLime
-                    ? "lime"
-                    : isBlue
-                      ? "blue"
-                      : isPink
-                        ? "pink"
-                        : isOrange
-                          ? "orange"
-                          : isMaroon
-                            ? "maroon"
-                            : isTeal
-                              ? "teal"
-                              : isBrown
-                                ? "brown"
-                                : "default"
+                : isAmber
+                  ? "amber"
+                  : isGreen
+                    ? "green"
+                    : isLime
+                      ? "lime"
+                      : isBlue
+                        ? "blue"
+                        : isAzure
+                          ? "azure"
+                          : isPink
+                            ? "pink"
+                            : isOrange
+                              ? "orange"
+                              : isMaroon
+                                ? "maroon"
+                                : isPurple
+                                  ? "purple"
+                                  : isTeal
+                                    ? "teal"
+                                    : isBrown
+                                      ? "brown"
+                                      : "default"
             }
           />
           <span className="text-xs sm:text-sm">
@@ -304,12 +331,15 @@ export default function AnimatedPostHero({
   const headerClass = [
     "panel mb-6 rounded-2xl p-4 sm:mb-8 sm:p-6",
     isGold ? "post-hero-theme-gold" : "",
+    isAmber ? "post-hero-theme-amber" : "",
     isGreen ? "post-hero-theme-green" : "",
     isLime ? "post-hero-theme-lime" : "",
     isBlue ? "post-hero-theme-blue" : "",
+    isAzure ? "post-hero-theme-azure" : "",
     isPink ? "post-hero-theme-pink" : "",
     isOrange ? "post-hero-theme-orange" : "",
     isMaroon ? "post-hero-theme-maroon" : "",
+    isPurple ? "post-hero-theme-purple" : "",
     isTeal ? "post-hero-theme-teal" : "",
     isBrown ? "post-hero-theme-brown" : "",
     hasCover ? "post-hero-has-cover" : "",

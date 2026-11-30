@@ -20,6 +20,46 @@ When the user provides **only a keyword** (or keyword + a few facts), write a fu
 4. Prefer packaging as `content/posts/<slug>.md` for this repo when the user is building a site post (YAML frontmatter + markdown). Otherwise deliver clean markdown.
 5. For real-money / casino keywords: include **18+**, deposits/withdrawals notes, and responsible-play line. Do not invent guaranteed earnings.
 6. Keep **one primary download CTA** (frontmatter `downloadUrl` or a single Download heading). Avoid sprinkling extra outbound URLs in the body unless the user provides them.
+7. **Always ship a unique lightweight visual theme** for the new keyword (see Theme rules below) — hero, download button, tables/TOC — matched to screenshots/logo when provided.
+
+## Theme rules (unique per keyword — keep load light)
+
+Every new apkdemon keyword/post must feel visually distinct from the last ones. Do this with **CSS-only** themes (no heavy video, Lottie, big hero video, extra JS libraries, or multi-MB decorative assets).
+
+### What must change per brand
+
+| Surface | Make unique |
+| --- | --- |
+| Hero panel | Background gradient / border / accent vars |
+| Download CTA | Solid or simple 1–2 stop gradient matching in-app Login/Register |
+| Age / rating chips | Accent border + badge fill |
+| Fact boxes | Border + soft tint |
+| Page TOC / FAQ / tables | Header stripe, row zebra, link color |
+| Homepage card (if themed) | Prefer same `heroTheme` so listing feels consistent |
+
+### How to pick colors
+
+1. Sample dominant UI from user screenshots/logo (button + bg hex).
+2. Prefer existing `heroTheme` if it already matches (gold, amber, green, lime, blue, azure, pink, orange, maroon, purple, teal, brown).
+3. If none match, **add a new lightweight theme key** (e.g. `purple`) across:
+   - `content/posts/{slug}.md` → `heroTheme: {key}`
+   - `src/types/post.ts` + `src/lib/posts.ts` + `AnimatedPostHero.tsx` + `[slug]/page.tsx`
+   - `src/app/globals.css` → `.post-hero-theme-{key}` + `.post-page-theme-{key}`
+4. Reuse class patterns from an existing theme block; only swap hex values and CTA style — do **not** invent new animation stacks or image filters.
+
+### Performance constraints
+
+- CSS variables + small gradients only; avoid `backdrop-filter` stacks, huge box-shadows, or animated backgrounds.
+- Prefer **WebP** screenshots; logo as padded PNG/`logo-v2.png` when Next image cache is an issue.
+- No extra fonts per post; no particle canvases; no autoplay media in hero.
+- One featured logo + only the screenshots the user supplied.
+
+### Mobile + desktop (required)
+
+- Always design for **~375px mobile and desktop** — no desktop-only assumptions.
+- Additional Info tables use global CSS: desktop table, mobile stacked Field/Value cards (no sideways squeeze).
+- Check hero CTA, fact boxes, shot grids, TOC, and tables do not overflow or clip on small screens.
+- Do not add wide multi-column markdown tables without a mobile plan (prefer 2-column Field/Value).
 
 ## Hard structure (follow in order)
 
@@ -116,7 +156,7 @@ Worth the download? / Bottom line / Must-try — end with clear download nudge
 - Light first-person OK (“in my experience”, “I tested this”) — don’t overdo
 - Pros/cons when the niche is casual casino/slots
 - No keyword stuffing; no fake “guaranteed win” claims
-- Target roughly **900–1400 words** unless user asks otherwise
+- Target **1000–1500 words** for apkdemon.com.pk posts (hard range unless user overrides)
 
 ## APK Demon frontmatter (when saving a post)
 
@@ -146,7 +186,7 @@ author: APK Demon
 ---
 ```
 
-Also set `heroTheme: gold` + cover image only when the user supplies brand art.
+Set `heroTheme` to a **unique** key for this brand (existing or newly added). Add `heroCoverImage` only when the user supplies cover art.
 
 ## Research checklist before drafting
 
@@ -155,6 +195,7 @@ Also set `heroTheme: gold` + cover image only when the user supplies brand art.
 - [ ] Download / referral URL (use placeholder only if missing)
 - [ ] Deposit/withdraw reality (USDT, JazzCash maintenance, etc.) if casino
 - [ ] 18+ note if real-money
+- [ ] Brand colors sampled → unique `heroTheme` (hero + CTA + tables) without heavy assets
 
 ## Output
 

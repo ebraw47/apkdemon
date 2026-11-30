@@ -1,0 +1,23 @@
+---
+description: Unique lightweight page themes for each new APK keyword/post on apkdemon
+globs: content/posts/**/*.md,src/app/globals.css,src/components/AnimatedPostHero.tsx
+alwaysApply: false
+---
+
+# Unique themes per keyword
+
+When the user gives a **new keyword** for an APK post:
+
+1. Give that post a **visually distinct** design from recent posts (hero, download button, TOC/tables/FAQ accents).
+2. Match colors to screenshots/logo when provided (sample button + background hex).
+3. Keep it **light**: CSS-only theme classes, small gradients, WebP images — no heavy animation, video, extra fonts, or large decorative assets.
+4. Reuse the existing theme pipeline (`heroTheme` + `.post-hero-theme-*` + `.post-page-theme-*`). Add a new theme key only when no current one fits.
+5. Content length for posts: **1000–1500 words** unless the user overrides.
+
+# Mobile + desktop (always)
+
+- Design and verify **both** viewports — never ship desktop-only layouts.
+- Additional Info / markdown tables must stay readable on phones (stacked cards or no horizontal overflow).
+- Hero CTA, fact chips, shot grids, TOC, and tables must not clip, squeeze text, or force sideways scroll on ~375px width.
+- Prefer `table-layout: fixed` + `overflow-wrap` on desktop; stacked `tr` cards under `max-width: 639px`.
+- After UI/theme changes, mentally check: hero → Additional Info table → screenshots → deposit/withdraw sections on mobile.

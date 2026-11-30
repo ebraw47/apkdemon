@@ -49,16 +49,19 @@ export interface Post {
   appSize?: string;
   appRequires?: string;
   appPlatform?: string;
-  /** Hero color theme — gold, green, lime, blue, pink, orange, maroon, teal, brown (KV8) */
+  /** Hero color theme — gold, amber, green, lime, blue, azure, pink, orange, maroon, purple, teal, brown */
   heroTheme?:
     | "default"
     | "gold"
+    | "amber"
     | "green"
     | "lime"
     | "blue"
+    | "azure"
     | "pink"
     | "orange"
     | "maroon"
+    | "purple"
     | "teal"
     | "brown";
   /** Full-bleed hero background image */

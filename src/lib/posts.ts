@@ -84,12 +84,15 @@ type PostFrontmatter = {
   heroTheme?:
     | "default"
     | "gold"
+    | "amber"
     | "green"
     | "lime"
     | "blue"
+    | "azure"
     | "pink"
     | "orange"
     | "maroon"
+    | "purple"
     | "teal"
     | "brown";
   heroCoverImage?: string;
@@ -176,12 +179,15 @@ function parsePostFile(filePath: string, counts: Map<string, number>): Post | nu
     appPlatform: fm.appPlatform?.trim() || undefined,
     heroTheme:
       fm.heroTheme === "gold" ||
+      fm.heroTheme === "amber" ||
       fm.heroTheme === "green" ||
       fm.heroTheme === "lime" ||
       fm.heroTheme === "blue" ||
+      fm.heroTheme === "azure" ||
       fm.heroTheme === "pink" ||
       fm.heroTheme === "orange" ||
       fm.heroTheme === "maroon" ||
+      fm.heroTheme === "purple" ||
       fm.heroTheme === "teal" ||
       fm.heroTheme === "brown"
         ? fm.heroTheme

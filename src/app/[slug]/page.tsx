@@ -79,7 +79,9 @@ export default async function PostPage({ params }: PageProps) {
       ? "post-page-theme-pink"
       : post.heroTheme === "blue"
         ? "post-page-theme-blue"
-        : post.heroTheme === "green"
+        : post.heroTheme === "azure"
+          ? "post-page-theme-azure"
+          : post.heroTheme === "green"
           ? "post-page-theme-green"
           : post.heroTheme === "lime"
             ? "post-page-theme-lime"
@@ -89,11 +91,15 @@ export default async function PostPage({ params }: PageProps) {
                 ? "post-page-theme-brown"
                 : post.heroTheme === "gold"
                   ? "post-page-theme-gold"
-                  : post.heroTheme === "orange"
+                  : post.heroTheme === "amber"
+                    ? "post-page-theme-amber"
+                    : post.heroTheme === "orange"
                     ? "post-page-theme-orange"
                     : post.heroTheme === "maroon"
                       ? "post-page-theme-maroon"
-                      : "";
+                      : post.heroTheme === "purple"
+                        ? "post-page-theme-purple"
+                        : "";
 
   return (
     <SiteLayout>
@@ -122,12 +128,15 @@ export default async function PostPage({ params }: PageProps) {
           ratingCount={rating.count}
           theme={
             post.heroTheme === "gold" ||
+            post.heroTheme === "amber" ||
             post.heroTheme === "green" ||
             post.heroTheme === "lime" ||
             post.heroTheme === "blue" ||
+            post.heroTheme === "azure" ||
             post.heroTheme === "pink" ||
             post.heroTheme === "orange" ||
             post.heroTheme === "maroon" ||
+            post.heroTheme === "purple" ||
             post.heroTheme === "teal" ||
             post.heroTheme === "brown"
               ? post.heroTheme
