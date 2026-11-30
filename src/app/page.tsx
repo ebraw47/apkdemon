@@ -135,6 +135,7 @@ export default async function HomePage() {
                               height={96}
                               className="h-full w-full object-contain p-1.5 transition duration-300 group-hover:scale-[1.04]"
                               sizes="96px"
+                              unoptimized={/\.png(?:$|\?)/i.test(featured.url)}
                             />
                           ) : (
                             <span className="text-xs font-bold text-muted">

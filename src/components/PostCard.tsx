@@ -30,6 +30,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
                 fill
                 className="object-contain p-1"
                 sizes="56px"
+                unoptimized={/\.png(?:$|\?)/i.test(featured.url)}
               />
             </div>
           ) : (
@@ -64,6 +65,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
                 fill
                 className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                 sizes="176px"
+                unoptimized={/\.png(?:$|\?)/i.test(featured.url)}
               />
             </div>
           </div>
