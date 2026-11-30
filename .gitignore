@@ -24,7 +24,6 @@
 .DS_Store
 *.pem
 .firecrawl/
-speedx-tracking-sample/
 
 # debug
 npm-debug.log*

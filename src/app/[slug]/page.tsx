@@ -81,17 +81,19 @@ export default async function PostPage({ params }: PageProps) {
         ? "post-page-theme-blue"
         : post.heroTheme === "green"
           ? "post-page-theme-green"
-          : post.heroTheme === "teal"
-            ? "post-page-theme-teal"
-            : post.heroTheme === "brown"
-              ? "post-page-theme-brown"
-              : post.heroTheme === "gold"
-                ? "post-page-theme-gold"
-                : post.heroTheme === "orange"
-                  ? "post-page-theme-orange"
-                  : post.heroTheme === "maroon"
-                    ? "post-page-theme-maroon"
-                    : "";
+          : post.heroTheme === "lime"
+            ? "post-page-theme-lime"
+            : post.heroTheme === "teal"
+              ? "post-page-theme-teal"
+              : post.heroTheme === "brown"
+                ? "post-page-theme-brown"
+                : post.heroTheme === "gold"
+                  ? "post-page-theme-gold"
+                  : post.heroTheme === "orange"
+                    ? "post-page-theme-orange"
+                    : post.heroTheme === "maroon"
+                      ? "post-page-theme-maroon"
+                      : "";
 
   return (
     <SiteLayout>

@@ -538,26 +538,26 @@ body {
   box-shadow: 0 0 0 1px #572e12;
 }
 
-/* X555-style black / lime green hero (homepage match) */
+/* GoGame-style black / app lime CTA (#90D850 Register/Login match) */
 .post-hero-theme-lime {
-  --hero-lime: #b8ff2e;
-  --hero-lime-deep: #8cd400;
-  --hero-lime-muted: #c8f56a;
-  --hero-ink: #050505;
+  --hero-lime: #90d850;
+  --hero-lime-deep: #6bb82e;
+  --hero-lime-muted: #b5e87a;
+  --hero-ink: #0a0c08;
   position: relative;
   overflow: hidden;
   isolation: isolate;
   background:
-    radial-gradient(ellipse 80% 55% at 88% 8%, rgba(184, 255, 46, 0.16), transparent 55%),
-    linear-gradient(165deg, #121212 0%, #0a0a0a 48%, #000 100%);
-  border-color: rgba(184, 255, 46, 0.42);
+    radial-gradient(ellipse 80% 55% at 88% 8%, rgba(144, 216, 80, 0.14), transparent 55%),
+    linear-gradient(165deg, #141614 0%, #0c0e0b 48%, #070807 100%);
+  border-color: rgba(144, 216, 80, 0.38);
   box-shadow:
-    0 0 0 1px rgba(184, 255, 46, 0.08) inset,
+    0 0 0 1px rgba(144, 216, 80, 0.08) inset,
     0 12px 40px rgba(0, 0, 0, 0.55);
 }
 
 .post-hero-theme-lime.post-hero-has-cover {
-  background: #050505;
+  background: #0a0c08;
   min-height: 22rem;
 }
 
@@ -584,8 +584,8 @@ body {
 }
 
 .post-hero-theme-lime .post-hero-fact {
-  border-color: rgba(184, 255, 46, 0.4);
-  background: linear-gradient(145deg, rgba(184, 255, 46, 0.12), rgba(10, 10, 10, 0.95));
+  border-color: rgba(144, 216, 80, 0.38);
+  background: linear-gradient(145deg, rgba(144, 216, 80, 0.1), rgba(10, 12, 8, 0.95));
 }
 
 .post-hero-theme-lime .post-hero-fact-label {
@@ -597,29 +597,38 @@ body {
 }
 
 .post-hero-theme-lime .post-hero-age {
-  border-color: rgba(184, 255, 46, 0.45);
-  background: rgba(184, 255, 46, 0.1);
+  border-color: rgba(144, 216, 80, 0.42);
+  background: rgba(144, 216, 80, 0.1);
   color: var(--hero-lime-muted);
 }
 
 .post-hero-theme-lime .post-hero-age-badge {
-  background: linear-gradient(180deg, #d4ff6a 0%, #b8ff2e 45%, #8cd400 100%);
+  background: #90d850;
   color: #0a1200;
 }
 
+/* Solid CTA — matches GoGame in-app Login / Register button */
 .post-hero-theme-lime .btn-download-classy {
-  background: linear-gradient(180deg, #d4ff6a 0%, #b8ff2e 45%, #8cd400 100%);
-  color: #0a1200;
-  border-color: rgba(255, 255, 255, 0.2);
+  background: #90d850;
+  color: #0a0c08;
+  border-color: rgba(255, 255, 255, 0.12);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 8px 24px rgba(184, 255, 46, 0.32);
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 8px 22px rgba(144, 216, 80, 0.28);
+  font-weight: 700;
 }
 
 .post-hero-theme-lime .btn-download-classy:hover {
+  background: #a0e05e;
+  filter: none;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    0 12px 28px rgba(184, 255, 46, 0.45);
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 12px 28px rgba(144, 216, 80, 0.4);
+}
+
+.post-hero-theme-lime .btn-download-secondary {
+  border-color: rgba(144, 216, 80, 0.45);
+  color: #e8ffc8;
 }
 
 /* 888PKR-style sky / royal blue hero (matches in-app light-blue lobby) */
@@ -1431,6 +1440,193 @@ body {
     rgba(0, 200, 83, 0.08),
     rgba(8, 20, 14, 0.95) 55%
   ) !important;
+}
+
+/* Full post page — GoGame app lime (#90D850) */
+.post-page-theme-lime {
+  --page-lime: #90d850;
+  --page-lime-deep: #6bb82e;
+  --page-lime-soft: #b5e87a;
+  --page-ink: #0a0c08;
+  --page-panel: rgba(12, 16, 10, 0.94);
+  --accent: #90d850;
+  --accent-bright: #b5e87a;
+  --border: rgba(144, 216, 80, 0.16);
+  --border-strong: rgba(144, 216, 80, 0.3);
+  position: relative;
+  isolation: isolate;
+  border-radius: 1.25rem;
+  padding: 0.25rem 0 1.5rem;
+  background:
+    radial-gradient(ellipse 90% 40% at 50% -5%, rgba(144, 216, 80, 0.1), transparent 50%),
+    radial-gradient(ellipse 50% 30% at 100% 40%, rgba(107, 184, 46, 0.08), transparent 45%),
+    linear-gradient(180deg, rgba(12, 18, 8, 0.5) 0%, transparent 28%);
+}
+
+.post-page-theme-lime .panel,
+.post-page-theme-lime .post-hero-theme-lime {
+  border-color: rgba(144, 216, 80, 0.3);
+}
+
+.post-page-theme-lime a:not(.btn-download-classy):not([class*="bg-"]) {
+  color: var(--page-lime-soft);
+}
+
+.post-page-theme-lime a:not(.btn-download-classy):not([class*="bg-"]):hover {
+  color: #fff;
+}
+
+.post-page-theme-lime .post-content.entry-content a {
+  color: var(--page-lime-soft);
+  text-decoration-color: rgba(144, 216, 80, 0.35);
+}
+
+.post-page-theme-lime .post-content.entry-content a:hover {
+  color: #fff;
+}
+
+.post-page-theme-lime .post-content.entry-content h2 {
+  color: #fff;
+  box-shadow: inset 0 -1px 0 rgba(144, 216, 80, 0.28);
+  padding-bottom: 0.35em;
+}
+
+.post-page-theme-lime .post-content.entry-content .post-toc {
+  border-color: rgba(144, 216, 80, 0.22);
+  background: linear-gradient(160deg, rgba(144, 216, 80, 0.08), var(--page-panel) 40%);
+  box-shadow: 0 0 0 1px rgba(144, 216, 80, 0.05) inset;
+}
+
+.post-page-theme-lime .post-content.entry-content .post-toc-label {
+  color: var(--page-lime-soft);
+}
+
+.post-page-theme-lime .post-content.entry-content .post-toc-label::before {
+  background: var(--page-lime);
+}
+
+.post-page-theme-lime .post-content.entry-content .post-toc-list a {
+  border-color: rgba(144, 216, 80, 0.16);
+  background: rgba(8, 14, 6, 0.55);
+}
+
+.post-page-theme-lime .post-content.entry-content .post-toc-list a:hover {
+  border-color: rgba(144, 216, 80, 0.45);
+  color: #fff;
+  background: rgba(144, 216, 80, 0.1);
+}
+
+.post-page-theme-lime .post-content.entry-content .post-toc-list a::before {
+  background: var(--page-lime);
+}
+
+.post-page-theme-lime .post-content.entry-content .method-card {
+  border-color: rgba(144, 216, 80, 0.22);
+  background: linear-gradient(
+    165deg,
+    rgba(144, 216, 80, 0.08),
+    rgba(8, 14, 6, 0.92)
+  );
+}
+
+.post-page-theme-lime .post-content.entry-content .method-card:hover {
+  border-color: rgba(144, 216, 80, 0.42);
+}
+
+.post-page-theme-lime .post-content.entry-content .method-card-hot {
+  border-color: rgba(144, 216, 80, 0.5);
+  box-shadow: 0 0 0 1px rgba(144, 216, 80, 0.1) inset;
+}
+
+.post-page-theme-lime .post-content.entry-content .method-badge-hot {
+  background: rgba(144, 216, 80, 0.16);
+  color: var(--page-lime-soft);
+  border-color: rgba(144, 216, 80, 0.35);
+}
+
+.post-page-theme-lime .post-content.entry-content .method-badge-live {
+  background: rgba(144, 216, 80, 0.12);
+  color: var(--page-lime);
+  border-color: rgba(144, 216, 80, 0.3);
+}
+
+.post-page-theme-lime .post-content.entry-content .faq-item {
+  border-color: rgba(144, 216, 80, 0.2);
+  background: rgba(8, 14, 6, 0.9);
+}
+
+.post-page-theme-lime .post-content.entry-content .faq-item[open] {
+  border-color: rgba(144, 216, 80, 0.36);
+  box-shadow: 0 0 0 1px rgba(144, 216, 80, 0.08) inset;
+}
+
+.post-page-theme-lime .post-content.entry-content .faq-item summary::after {
+  color: var(--page-lime-soft);
+}
+
+.post-page-theme-lime .post-content.entry-content .shot figcaption {
+  color: rgba(181, 232, 122, 0.85);
+}
+
+.post-page-theme-lime .post-content.entry-content table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(144, 216, 80, 0.24);
+  background: rgba(8, 14, 6, 0.9);
+}
+
+.post-page-theme-lime .post-content.entry-content thead th,
+.post-page-theme-lime .post-content.entry-content th {
+  background: linear-gradient(180deg, rgba(144, 216, 80, 0.2), rgba(107, 184, 46, 0.12));
+  color: var(--page-lime-soft);
+  border-bottom: 1px solid rgba(144, 216, 80, 0.3);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.post-page-theme-lime .post-content.entry-content td,
+.post-page-theme-lime .post-content.entry-content th {
+  border-color: rgba(144, 216, 80, 0.12);
+  padding: 0.7rem 0.9rem;
+}
+
+.post-page-theme-lime .post-content.entry-content tbody tr:nth-child(even) td {
+  background: rgba(144, 216, 80, 0.04);
+}
+
+.post-page-theme-lime .post-content.entry-content tbody tr:hover td {
+  background: rgba(144, 216, 80, 0.08);
+}
+
+.post-page-theme-lime .rounded-2xl.border {
+  border-color: rgba(144, 216, 80, 0.24) !important;
+  background: linear-gradient(
+    145deg,
+    rgba(144, 216, 80, 0.08),
+    rgba(8, 14, 6, 0.95) 55%
+  ) !important;
+}
+
+.post-page-theme-lime .btn-download-classy {
+  background: #90d850;
+  color: #0a0c08;
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 8px 22px rgba(144, 216, 80, 0.28);
+  font-weight: 700;
+}
+
+.post-page-theme-lime .btn-download-classy:hover {
+  background: #a0e05e;
+  filter: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 12px 28px rgba(144, 216, 80, 0.4);
 }
 
 /* Full post page — SBJ66 official teal (#264b5a) for tables / TOC / FAQ / content */
