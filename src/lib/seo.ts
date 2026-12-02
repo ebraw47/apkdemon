@@ -42,6 +42,8 @@ export function buildPostMetadata(post: Post, path: string): Metadata {
     undefined;
 
   const featured = getFeaturedImage(post);
+  const ogImageUrl = post.ogImage || featured?.url;
+  const ogImageAlt = post.ogImageAlt || featured?.alt || title;
   const canonical = `${SITE_URL.replace(/\/$/, "")}${path}`;
 
   return {
@@ -57,15 +59,15 @@ export function buildPostMetadata(post: Post, path: string): Metadata {
       type: "article",
       publishedTime: post.date,
       modifiedTime: post.modified,
-      ...(featured && {
-        images: [{ url: featured.url, alt: featured.alt }],
+      ...(ogImageUrl && {
+        images: [{ url: ogImageUrl, alt: ogImageAlt }],
       }),
     },
     twitter: {
-      card: featured ? "summary_large_image" : "summary",
+      card: ogImageUrl ? "summary_large_image" : "summary",
       title,
       description,
-      ...(featured && { images: [featured.url] }),
+      ...(ogImageUrl && { images: [ogImageUrl] }),
     },
   };
 }

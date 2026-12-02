@@ -99,7 +99,9 @@ export default async function PostPage({ params }: PageProps) {
                       ? "post-page-theme-maroon"
                       : post.heroTheme === "purple"
                         ? "post-page-theme-purple"
-                        : "";
+                        : post.heroTheme === "silver"
+                          ? "post-page-theme-silver"
+                          : "";
 
   return (
     <SiteLayout>
@@ -138,7 +140,8 @@ export default async function PostPage({ params }: PageProps) {
             post.heroTheme === "maroon" ||
             post.heroTheme === "purple" ||
             post.heroTheme === "teal" ||
-            post.heroTheme === "brown"
+            post.heroTheme === "brown" ||
+            post.heroTheme === "silver"
               ? post.heroTheme
               : "default"
           }

@@ -8,7 +8,7 @@ export type DownloadPlatform = {
 };
 
 /**
- * Platform download targets. Replace hrefs with real store / APK URLs when ready.
+ * Platform download targets. Replace href with a real APK / store URL when ready.
  */
 export const DOWNLOAD_PLATFORMS: DownloadPlatform[] = [
   {
@@ -17,26 +17,5 @@ export const DOWNLOAD_PLATFORMS: DownloadPlatform[] = [
     shortLabel: "APK",
     href: "#download-android",
     description: "Direct APK for Android phones",
-  },
-  {
-    id: "google-play",
-    label: "Google Play",
-    shortLabel: "Play",
-    href: "#download-google-play",
-    description: "Install from Google Play",
-  },
-  {
-    id: "ios",
-    label: "iOS",
-    shortLabel: "App Store",
-    href: "#download-ios",
-    description: "Download for iPhone & iPad",
-  },
-  {
-    id: "mac",
-    label: "Mac",
-    shortLabel: "macOS",
-    href: "#download-mac",
-    description: "Desktop build for Mac",
   },
 ];

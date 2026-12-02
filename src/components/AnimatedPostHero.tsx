@@ -29,7 +29,8 @@ export type HeroTheme =
   | "maroon"
   | "purple"
   | "teal"
-  | "brown";
+  | "brown"
+  | "silver";
 
 interface AnimatedPostHeroProps {
   title: string;
@@ -75,7 +76,8 @@ function HeroStars({
     | "maroon"
     | "purple"
     | "teal"
-    | "brown";
+    | "brown"
+    | "silver";
 }) {
   const filled =
     accent === "gold"
@@ -102,7 +104,9 @@ function HeroStars({
                           ? "#7aa3b5"
                           : accent === "brown"
                             ? "#f8a800"
-                            : "#fbbc04";
+                            : accent === "silver"
+                              ? "#e8e8e8"
+                              : "#fbbc04";
   const empty =
     accent === "gold"
       ? "#4a4030"
@@ -128,7 +132,9 @@ function HeroStars({
                           ? "#1a3038"
                           : accent === "brown"
                             ? "#2a1810"
-                            : "#5f6368";
+                            : accent === "silver"
+                              ? "#2a2a2e"
+                              : "#5f6368";
   const key = accent === "default" ? "d" : accent[0];
 
   return (
@@ -187,6 +193,7 @@ export default function AnimatedPostHero({
   const isPurple = theme === "purple";
   const isTeal = theme === "teal";
   const isBrown = theme === "brown";
+  const isSilver = theme === "silver";
   const hasCover = Boolean(coverImage);
   /** App icon stays visible even with a full-bleed cover (brand mark in hero). */
   const showFeatured = Boolean(featured);
@@ -255,7 +262,9 @@ export default function AnimatedPostHero({
                                     ? "teal"
                                     : isBrown
                                       ? "brown"
-                                      : "default"
+                                      : isSilver
+                                        ? "silver"
+                                        : "default"
             }
           />
           <span className="text-xs sm:text-sm">
@@ -342,6 +351,7 @@ export default function AnimatedPostHero({
     isPurple ? "post-hero-theme-purple" : "",
     isTeal ? "post-hero-theme-teal" : "",
     isBrown ? "post-hero-theme-brown" : "",
+    isSilver ? "post-hero-theme-silver" : "",
     hasCover ? "post-hero-has-cover" : "",
   ]
     .filter(Boolean)

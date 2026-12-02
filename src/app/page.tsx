@@ -50,19 +50,19 @@ export default async function HomePage() {
             </h1>
             <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg md:text-xl">
               Clear install steps, wallet notes, and risk flags before you
-              sideload — Android, iOS, Mac, and desktop paths in one place.
+              sideload — Android APK guides in one place.
             </p>
 
             <div
-              className="mt-8 flex w-full max-w-3xl flex-col items-stretch gap-3 sm:mx-auto"
+              className="mx-auto mt-8 grid w-full max-w-lg grid-cols-2 gap-2.5 sm:gap-3"
               id="download"
             >
-              <DownloadButtons />
+              <DownloadButtons layout="items" />
               <Link
                 href="/games"
-                className="group flex items-center justify-center gap-3 rounded-2xl border border-white/20 bg-white/5 px-4 py-3.5 text-white backdrop-blur-sm transition-colors hover:border-accent/70 hover:bg-white/10"
+                className="group flex h-full min-h-[3.5rem] items-center gap-2.5 rounded-2xl border border-white/20 bg-white/5 px-3 py-3 text-left text-white backdrop-blur-sm transition-colors hover:border-accent/70 hover:bg-white/10 sm:gap-3 sm:px-4 sm:py-3.5"
               >
-                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-black/30 text-white">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-black/30 text-white sm:h-10 sm:w-10">
                   <svg
                     className="h-5 w-5"
                     viewBox="0 0 24 24"
@@ -72,11 +72,11 @@ export default async function HomePage() {
                     <path d="M21 6H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h7.5l1.1 1.65a1 1 0 0 0 1.66.03L15.5 18H21a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1ZM8 14.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm1.5-3a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm3.5 1.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm3.25-.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Zm1.75 1.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z" />
                   </svg>
                 </span>
-                <span className="min-w-0 text-left">
-                  <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-white/55">
+                <span className="min-w-0">
+                  <span className="block text-[10px] font-medium uppercase tracking-[0.14em] text-white/55 sm:text-[11px]">
                     Browse
                   </span>
-                  <span className="block text-sm font-bold text-white">
+                  <span className="block truncate text-xs font-bold text-white sm:text-sm">
                     Games & categories
                   </span>
                 </span>
@@ -235,8 +235,8 @@ export default async function HomePage() {
               Ready when you are
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-body">
-              Get {BRAND.name} for Android, Google Play, iOS, or Mac — then open
-              the guides for install steps and wallet notes.
+              Get {BRAND.name} for Android — then open the guides for install
+              steps and wallet notes.
             </p>
             <div className="mt-8 flex justify-center">
               <DownloadButtons />

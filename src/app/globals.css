@@ -1179,6 +1179,103 @@ body {
   color: #9fd4ee;
 }
 
+/* 555ck — chrome silver / grey / black / white */
+.post-hero-theme-silver {
+  --hero-silver: #c8c8cc;
+  --hero-silver-bright: #f0f0f2;
+  --hero-silver-deep: #8a8a90;
+  --hero-ink: #0a0a0c;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 70% 50% at 92% 0%, rgba(200, 200, 204, 0.14), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 8% 20%, rgba(255, 255, 255, 0.05), transparent 50%),
+    linear-gradient(165deg, #1a1a1e 0%, #101014 48%, #0a0a0c 100%);
+  border-color: rgba(200, 200, 204, 0.32);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06) inset,
+    0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+.post-hero-theme-silver.post-hero-has-cover {
+  background: #0a0a0c;
+  min-height: 22rem;
+}
+
+@media (min-width: 640px) {
+  .post-hero-theme-silver.post-hero-has-cover {
+    min-height: 26rem;
+  }
+}
+
+.post-hero-theme-silver .post-hero-title {
+  color: #fff;
+}
+
+.post-hero-theme-silver .post-hero-excerpt {
+  color: rgba(220, 220, 224, 0.78);
+}
+
+.post-hero-theme-silver .post-hero-rating-score {
+  color: var(--hero-silver-bright);
+}
+
+.post-hero-theme-silver .post-hero-rating-meta {
+  color: rgba(200, 200, 204, 0.85);
+}
+
+.post-hero-theme-silver .post-hero-fact {
+  border-color: rgba(200, 200, 204, 0.28);
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.08),
+    rgba(10, 10, 12, 0.95)
+  );
+}
+
+.post-hero-theme-silver .post-hero-fact-label {
+  color: var(--hero-silver);
+}
+
+.post-hero-theme-silver .post-hero-fact-value {
+  color: #fff;
+}
+
+.post-hero-theme-silver .post-hero-age {
+  border-color: rgba(200, 200, 204, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #d0d0d4;
+}
+
+.post-hero-theme-silver .post-hero-age-badge {
+  background: linear-gradient(180deg, #f2f2f4 0%, #c8c8cc 45%, #8a8a90 100%);
+  color: #0a0a0c;
+}
+
+.post-hero-theme-silver .btn-download-classy {
+  background: linear-gradient(180deg, #f2f2f4 0%, #c8c8cc 45%, #9a9aa0 100%);
+  color: #0a0a0c;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 8px 22px rgba(0, 0, 0, 0.4);
+  font-weight: 700;
+}
+
+.post-hero-theme-silver .btn-download-classy:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #d8d8dc 45%, #a8a8ae 100%);
+  filter: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.65),
+    0 12px 28px rgba(0, 0, 0, 0.5);
+}
+
+.post-hero-theme-silver .btn-download-secondary {
+  border-color: rgba(200, 200, 204, 0.4);
+  color: #d0d0d4;
+}
+
 /* Ludo333 — navy purple / indigo + gold Register/Login CTA */
 .post-hero-theme-purple {
   --hero-purple: #404184;
@@ -3119,6 +3216,180 @@ body {
   filter: none;
 }
 
+/* Full post page — 555ck chrome silver / grey / black */
+.post-page-theme-silver {
+  --page-silver: #c8c8cc;
+  --page-silver-bright: #f0f0f2;
+  --page-silver-deep: #8a8a90;
+  --page-ink: #0a0a0c;
+  --page-panel: rgba(16, 16, 20, 0.94);
+  --accent: #c8c8cc;
+  --accent-bright: #e8e8ea;
+  --border: rgba(200, 200, 204, 0.16);
+  --border-strong: rgba(200, 200, 204, 0.32);
+  position: relative;
+  isolation: isolate;
+  border-radius: 1.25rem;
+  padding: 0.25rem 0 1.5rem;
+  background:
+    radial-gradient(ellipse 90% 40% at 50% -5%, rgba(255, 255, 255, 0.07), transparent 50%),
+    radial-gradient(ellipse 45% 28% at 100% 40%, rgba(180, 180, 186, 0.05), transparent 45%),
+    linear-gradient(180deg, rgba(24, 24, 28, 0.45) 0%, transparent 28%);
+}
+
+.post-page-theme-silver .panel,
+.post-page-theme-silver .post-hero-theme-silver {
+  border-color: rgba(200, 200, 204, 0.28);
+}
+
+.post-page-theme-silver a:not(.btn-download-classy):not([class*="bg-"]) {
+  color: var(--accent-bright);
+}
+
+.post-page-theme-silver a:not(.btn-download-classy):not([class*="bg-"]):hover {
+  color: #fff;
+}
+
+.post-page-theme-silver .post-content.entry-content a {
+  color: var(--accent-bright);
+  text-decoration-color: rgba(200, 200, 204, 0.35);
+}
+
+.post-page-theme-silver .post-content.entry-content a:hover {
+  color: #fff;
+}
+
+.post-page-theme-silver .post-content.entry-content h2 {
+  color: #fff;
+  box-shadow: inset 0 -1px 0 rgba(200, 200, 204, 0.28);
+  padding-bottom: 0.35em;
+}
+
+.post-page-theme-silver .post-content.entry-content .post-toc {
+  border-color: rgba(220, 220, 224, 0.22);
+  background:
+    radial-gradient(ellipse 80% 70% at 100% 0%, rgba(255, 255, 255, 0.1), transparent 55%),
+    linear-gradient(165deg, rgba(28, 28, 32, 0.98), rgba(10, 10, 12, 0.99));
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+    0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+.post-page-theme-silver .post-content.entry-content .post-toc-label {
+  color: #f0f0f2;
+}
+
+.post-page-theme-silver .post-content.entry-content .post-toc-label::before {
+  background: linear-gradient(145deg, #ffffff, #9a9aa0);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.35);
+}
+
+.post-page-theme-silver .post-content.entry-content .post-toc-sub {
+  color: rgba(180, 180, 186, 0.7);
+}
+
+.post-page-theme-silver .post-content.entry-content .post-toc-list a {
+  border-color: rgba(200, 200, 204, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+}
+
+.post-page-theme-silver .post-content.entry-content .post-toc-list a:hover {
+  border-color: rgba(240, 240, 242, 0.4);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.post-page-theme-silver .post-content.entry-content .post-toc-list a::before {
+  color: #e8e8ea;
+}
+
+.post-page-theme-silver .post-content.entry-content .post-toc-modern .post-toc-num {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(140, 140, 146, 0.2));
+  color: #0a0a0c;
+  border-color: rgba(255, 255, 255, 0.28);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.post-page-theme-silver .post-content.entry-content .faq-item {
+  border-color: rgba(200, 200, 204, 0.2);
+  background: rgba(12, 12, 16, 0.9);
+}
+
+.post-page-theme-silver .post-content.entry-content .faq-item[open] {
+  border-color: rgba(200, 200, 204, 0.38);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+}
+
+.post-page-theme-silver .post-content.entry-content .faq-item summary::after {
+  color: var(--accent-bright);
+}
+
+.post-page-theme-silver .post-content.entry-content .shot figcaption {
+  color: rgba(180, 180, 186, 0.9);
+}
+
+.post-page-theme-silver .post-content.entry-content table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(200, 200, 204, 0.26);
+  background: rgba(12, 12, 16, 0.9);
+}
+
+.post-page-theme-silver .post-content.entry-content thead th,
+.post-page-theme-silver .post-content.entry-content th {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(140, 140, 146, 0.12));
+  color: #e8e8ea;
+  border-bottom: 1px solid rgba(200, 200, 204, 0.28);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.post-page-theme-silver .post-content.entry-content td,
+.post-page-theme-silver .post-content.entry-content th {
+  border-color: rgba(200, 200, 204, 0.14);
+  padding: 0.7rem 0.9rem;
+}
+
+.post-page-theme-silver .post-content.entry-content tbody tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.post-page-theme-silver .post-content.entry-content tbody tr:hover td {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.post-page-theme-silver .rounded-2xl.border {
+  border-color: rgba(200, 200, 204, 0.26) !important;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.07),
+    rgba(12, 12, 16, 0.95) 55%
+  ) !important;
+}
+
+.post-page-theme-silver .btn-download-classy {
+  background: linear-gradient(180deg, #f2f2f4 0%, #c8c8cc 45%, #9a9aa0 100%);
+  color: #0a0a0c;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 8px 22px rgba(0, 0, 0, 0.4);
+  font-weight: 700;
+}
+
+.post-page-theme-silver .btn-download-classy:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #d8d8dc 45%, #a8a8ae 100%);
+  filter: none;
+}
+
 /* Full post page — Ludo333 navy purple + gold */
 .post-page-theme-purple {
   --page-purple: #404184;
@@ -4355,6 +4626,90 @@ body {
 .post-content.entry-content .post-toc-list a:focus-visible {
   outline: 2px solid rgba(163, 230, 53, 0.65);
   outline-offset: 2px;
+}
+
+/* Modern chip-grid TOC */
+.post-content.entry-content .post-toc.post-toc-modern {
+  padding: 1.25rem 1.15rem 1.35rem;
+  border-radius: 1.35rem;
+}
+
+.post-content.entry-content .post-toc-modern .post-toc-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  margin-bottom: 0.95rem;
+}
+
+.post-content.entry-content .post-toc-modern .post-toc-label {
+  margin: 0;
+}
+
+.post-content.entry-content .post-toc-modern .post-toc-sub {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.post-content.entry-content .post-toc-modern .post-toc-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .post-content.entry-content .post-toc-modern .post-toc-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+}
+
+.post-content.entry-content .post-toc-modern .post-toc-list a {
+  gap: 0.55rem;
+  padding: 0.65rem 0.7rem;
+  border-radius: 0.95rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  min-height: 2.75rem;
+}
+
+.post-content.entry-content .post-toc-modern .post-toc-list a::before {
+  content: none;
+}
+
+.post-content.entry-content .post-toc-modern .post-toc-num {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--accent-bright, #b8ff2e);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.post-content.entry-content .post-toc-modern .post-toc-num::before {
+  content: counter(toc, decimal-leading-zero);
+}
+
+.post-content.entry-content .post-toc-modern .post-toc-text {
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.post-content.entry-content .post-toc-modern .post-toc-list a:hover .post-toc-num {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 /* Stylish FAQ accordion (details/summary) */

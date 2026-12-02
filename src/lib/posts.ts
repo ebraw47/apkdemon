@@ -81,6 +81,10 @@ type PostFrontmatter = {
   appSize?: string;
   appRequires?: string;
   appPlatform?: string;
+  ratingValue?: number | string;
+  ratingCount?: number | string;
+  ogImage?: string;
+  ogImageAlt?: string;
   heroTheme?:
     | "default"
     | "gold"
@@ -94,7 +98,8 @@ type PostFrontmatter = {
     | "maroon"
     | "purple"
     | "teal"
-    | "brown";
+    | "brown"
+    | "silver";
   heroCoverImage?: string;
   heroCoverImageAlt?: string;
   hideFeaturedOnHome?: boolean;
@@ -177,6 +182,16 @@ function parsePostFile(filePath: string, counts: Map<string, number>): Post | nu
     appSize: fm.appSize?.trim() || undefined,
     appRequires: fm.appRequires?.trim() || undefined,
     appPlatform: fm.appPlatform?.trim() || undefined,
+    ratingValue: (() => {
+      const n = Number(fm.ratingValue);
+      return Number.isFinite(n) ? n : undefined;
+    })(),
+    ratingCount: (() => {
+      const n = Number(fm.ratingCount);
+      return Number.isFinite(n) ? n : undefined;
+    })(),
+    ogImage: fm.ogImage?.trim() || undefined,
+    ogImageAlt: fm.ogImageAlt?.trim() || undefined,
     heroTheme:
       fm.heroTheme === "gold" ||
       fm.heroTheme === "amber" ||
@@ -189,7 +204,8 @@ function parsePostFile(filePath: string, counts: Map<string, number>): Post | nu
       fm.heroTheme === "maroon" ||
       fm.heroTheme === "purple" ||
       fm.heroTheme === "teal" ||
-      fm.heroTheme === "brown"
+      fm.heroTheme === "brown" ||
+      fm.heroTheme === "silver"
         ? fm.heroTheme
         : undefined,
     heroCoverImage: fm.heroCoverImage?.trim() || undefined,

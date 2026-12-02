@@ -209,7 +209,12 @@ export function buildSoftwareApplicationSchema(
   return {
     "@type": "SoftwareApplication",
     "@id": `${pageUrl}#software`,
-    name: title.replace(/\s*(apk|download|202\d)\s*/gi, " ").trim() || title,
+    name:
+      title
+        .replace(/\s*(apk|download|202\d)\s*/gi, " ")
+        .replace(/\s+/g, " ")
+        .replace(/\s*[—–-]\s*.*$/, "")
+        .trim() || title,
     applicationCategory: "GameApplication",
     operatingSystem: "Android",
     offers: {
@@ -245,7 +250,12 @@ export function buildEditorialReviewSchema(
     itemReviewed: {
       "@type": "SoftwareApplication",
       "@id": `${pageUrl}#software`,
-      name: title.replace(/\s*(apk|download|202\d)\s*/gi, " ").trim() || title,
+      name:
+        title
+          .replace(/\s*(apk|download|202\d)\s*/gi, " ")
+          .replace(/\s+/g, " ")
+          .replace(/\s*[—–-]\s*.*$/, "")
+          .trim() || title,
     },
     author: {
       "@type": "Organization",

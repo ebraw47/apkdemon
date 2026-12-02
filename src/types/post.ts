@@ -48,8 +48,15 @@ export interface Post {
   appVersion?: string;
   appSize?: string;
   appRequires?: string;
+  /** Optional explicit review score for hero + schema (1–5) */
+  ratingValue?: number;
+  /** Optional explicit review count for hero + schema */
+  ratingCount?: number;
+  /** Optional wide social share image (prefer ~1200×630) */
+  ogImage?: string;
+  ogImageAlt?: string;
   appPlatform?: string;
-  /** Hero color theme — gold, amber, green, lime, blue, azure, pink, orange, maroon, purple, teal, brown */
+  /** Hero color theme — gold, amber, green, lime, blue, azure, pink, orange, maroon, purple, teal, brown, silver */
   heroTheme?:
     | "default"
     | "gold"
@@ -63,7 +70,8 @@ export interface Post {
     | "maroon"
     | "purple"
     | "teal"
-    | "brown";
+    | "brown"
+    | "silver";
   /** Full-bleed hero background image */
   heroCoverImage?: string;
   heroCoverImageAlt?: string;

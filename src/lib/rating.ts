@@ -14,11 +14,28 @@ function hashSlug(slug: string): number {
 }
 
 /**
- * Automatic per-post rating — no CMS fields required.
- * Stable for a given slug so it does not change between builds.
- * High 4.5–5.0 range so heroes read as strong five-star scores.
+ * Prefer explicit frontmatter rating when set; otherwise a stable slug-based fallback.
+ * Use real review figures when known — avoid inflated AggregateRating in schema.
  */
 export function getPostRating(post: Post): PostRatingData {
+  const explicitValue = post.ratingValue;
+  const explicitCount = post.ratingCount;
+
+  if (
+    typeof explicitValue === "number" &&
+    Number.isFinite(explicitValue) &&
+    explicitValue >= 1 &&
+    explicitValue <= 5 &&
+    typeof explicitCount === "number" &&
+    Number.isFinite(explicitCount) &&
+    explicitCount >= 1
+  ) {
+    return {
+      value: Math.round(explicitValue * 10) / 10,
+      count: Math.round(explicitCount),
+    };
+  }
+
   const hash = hashSlug(post.slug);
 
   // 4.5 – 5.0 in 0.1 steps

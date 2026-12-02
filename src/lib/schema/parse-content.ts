@@ -152,6 +152,26 @@ export function extractFaqItems(html: string): ParsedFaqItem[] {
   const $ = cheerio.load(html);
   const items: ParsedFaqItem[] = [];
 
+  $("details.faq-item, .faq-list details.faq-item, .faq-list details").each(
+    (_, el) => {
+      const question = cleanText($(el).find("summary").first().text());
+      const answerRoot = $(el).find(".faq-answer").first();
+      let answer = "";
+      if (answerRoot.length) {
+        answer = cleanText(answerRoot.text());
+      } else {
+        const clone = $(el).clone();
+        clone.find("summary").remove();
+        answer = cleanText(clone.text());
+      }
+      if (question && answer.length > 10) {
+        items.push({ question, answer });
+      }
+    }
+  );
+
+  if (items.length > 0) return items;
+
   $(
     ".wp-block-kadence-accordion .kt-blocks-accordion-header, .wp-block-kadence-accordion .kt-accordion-title, .kb-accordion-header"
   ).each((_, header) => {
