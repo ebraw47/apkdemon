@@ -203,7 +203,8 @@ body {
   display: block;
   width: 100% !important;
   height: 100% !important;
-  object-fit: cover !important;
+  object-fit: contain !important;
+  object-position: center !important;
   border-radius: 1rem !important;
 }
 
@@ -663,6 +664,12 @@ body {
   .post-hero-theme-lime.post-hero-has-cover {
     min-height: 26rem;
   }
+}
+
+.post-hero-theme-lime .post-hero-logo {
+  background: #080c08;
+  border-radius: 1rem;
+  box-shadow: 0 0 0 1px rgba(144, 216, 80, 0.28);
 }
 
 .post-hero-theme-lime .post-hero-title {

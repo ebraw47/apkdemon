@@ -402,7 +402,7 @@ export default function AnimatedPostHero({
                 alt={featured.alt}
                 width={240}
                 height={240}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
                 priority
                 unoptimized={featuredUnoptimized}
               />
@@ -483,7 +483,7 @@ export default function AnimatedPostHero({
                 alt={featured.alt}
                 width={240}
                 height={240}
-                className="h-full w-full object-cover"
+                className="h-full w-full object-contain"
                 priority
                 unoptimized={featuredUnoptimized}
               />

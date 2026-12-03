@@ -63,7 +63,7 @@ export default function PostCard({ post, compact = false }: PostCardProps) {
                 src={featured.url}
                 alt={featured.alt}
                 fill
-                className="object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                className="object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                 sizes="176px"
                 unoptimized={/\.png(?:$|\?)/i.test(featured.url)}
               />
