@@ -2526,6 +2526,33 @@ body {
   background: var(--page-gold);
 }
 
+.post-page-theme-gold .post-content.entry-content .news-callout {
+  border-color: rgba(197, 160, 89, 0.45);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 234, 49, 0.1),
+    rgba(10, 8, 2, 0.92)
+  );
+}
+
+.post-page-theme-gold .post-content.entry-content .news-callout strong {
+  color: #ffea31;
+}
+
+.post-page-theme-gold .post-content.entry-content .news-callout-label {
+  display: inline-block;
+  margin-right: 0.45rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffea31 0%, #c5a059 100%);
+  color: #1a1200;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
 .post-page-theme-gold .post-content.entry-content .method-card {
   border-color: rgba(197, 160, 89, 0.2);
   background: linear-gradient(165deg, rgba(255, 234, 49, 0.05), rgba(10, 10, 8, 0.9));
@@ -4089,11 +4116,16 @@ body {
 }
 
 /* Horizontal screenshot slideshow (scroll-snap) */
+.post-content.entry-content .shot-slideshow-wrap {
+  position: relative;
+  margin: 1.5em 0 1.85em;
+}
+
 .post-content.entry-content .shot-slideshow {
   display: flex;
   gap: 0.85rem;
-  margin: 1.5em 0 1.85em;
-  padding: 0.35rem 0.15rem 0.85rem;
+  margin: 0;
+  padding: 0.35rem 2.4rem 0.85rem;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
@@ -4105,7 +4137,7 @@ body {
 }
 
 .post-content.entry-content .shot-slideshow::-webkit-scrollbar-thumb {
-  background: rgba(227, 30, 36, 0.45);
+  background: rgba(163, 230, 53, 0.45);
   border-radius: 999px;
 }
 
@@ -4121,10 +4153,72 @@ body {
   height: auto;
 }
 
+.post-content.entry-content .shot-slideshow-btn {
+  position: absolute;
+  top: 42%;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(8, 12, 10, 0.82);
+  color: #fff;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    opacity 0.15s ease,
+    transform 0.15s ease;
+}
+
+.post-content.entry-content .shot-slideshow-btn svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.post-content.entry-content .shot-slideshow-btn:hover:not(:disabled) {
+  background: rgba(20, 28, 24, 0.95);
+  border-color: rgba(163, 230, 53, 0.55);
+  transform: scale(1.04);
+}
+
+.post-content.entry-content .shot-slideshow-btn:disabled {
+  opacity: 0.28;
+  cursor: default;
+}
+
+.post-content.entry-content .shot-slideshow-btn-prev {
+  left: 0.15rem;
+}
+
+.post-content.entry-content .shot-slideshow-btn-next {
+  right: 0.15rem;
+}
+
+.post-content.entry-content .shot-slideshow-wrap:not(.is-scrollable) .shot-slideshow-btn {
+  display: none;
+}
+
 .post-content.entry-content .shot-slideshow-note {
   margin: -0.75em 0 1.5em;
   font-size: 0.9em;
   color: var(--muted, #9ca3af);
+}
+
+@media (max-width: 640px) {
+  .post-content.entry-content .shot-slideshow {
+    padding-left: 2.1rem;
+    padding-right: 2.1rem;
+  }
+
+  .post-content.entry-content .shot-slideshow-btn {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
 }
 
 /* In-app payment method board */

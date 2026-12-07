@@ -82,6 +82,75 @@ export default function AnimatedPostContent({
 
   useEffect(() => {
     const root = rootRef.current;
+    if (!root) return;
+
+    const cleanups: Array<() => void> = [];
+
+    root.querySelectorAll<HTMLElement>(".shot-slideshow").forEach((track) => {
+      if (track.parentElement?.classList.contains("shot-slideshow-wrap")) return;
+
+      const wrap = document.createElement("div");
+      wrap.className = "shot-slideshow-wrap";
+      track.parentNode?.insertBefore(wrap, track);
+      wrap.appendChild(track);
+
+      const mkBtn = (dir: "prev" | "next") => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `shot-slideshow-btn shot-slideshow-btn-${dir}`;
+        btn.setAttribute(
+          "aria-label",
+          dir === "prev" ? "Previous screenshots" : "Next screenshots",
+        );
+        btn.innerHTML =
+          dir === "prev"
+            ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5.5L9 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+            : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5.5L15 12l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        return btn;
+      };
+
+      const prev = mkBtn("prev");
+      const next = mkBtn("next");
+      wrap.appendChild(prev);
+      wrap.appendChild(next);
+
+      const scrollByPage = (direction: -1 | 1) => {
+        const amount = Math.max(track.clientWidth * 0.85, 220);
+        track.scrollBy({ left: direction * amount, behavior: "smooth" });
+      };
+
+      const syncDisabled = () => {
+        const max = track.scrollWidth - track.clientWidth - 4;
+        prev.disabled = track.scrollLeft <= 4;
+        next.disabled = track.scrollLeft >= max;
+        wrap.classList.toggle("is-scrollable", max > 8);
+      };
+
+      const onPrev = () => scrollByPage(-1);
+      const onNext = () => scrollByPage(1);
+      prev.addEventListener("click", onPrev);
+      next.addEventListener("click", onNext);
+      track.addEventListener("scroll", syncDisabled, { passive: true });
+      window.addEventListener("resize", syncDisabled);
+      syncDisabled();
+
+      cleanups.push(() => {
+        prev.removeEventListener("click", onPrev);
+        next.removeEventListener("click", onNext);
+        track.removeEventListener("scroll", syncDisabled);
+        window.removeEventListener("resize", syncDisabled);
+        if (wrap.parentNode) {
+          wrap.parentNode.insertBefore(track, wrap);
+          wrap.remove();
+        }
+      });
+    });
+
+    return () => cleanups.forEach((fn) => fn());
+  }, [html]);
+
+  useEffect(() => {
+    const root = rootRef.current;
     if (!root || prefersReducedMotion) return;
 
     const blocks = Array.from(root.children) as HTMLElement[];

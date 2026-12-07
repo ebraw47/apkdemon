@@ -61,6 +61,18 @@ Every new apkdemon keyword/post must feel visually distinct from the last ones. 
 - Check hero CTA, fact boxes, shot grids, TOC, and tables do not overflow or clip on small screens.
 - Do not add wide multi-column markdown tables without a mobile plan (prefer 2-column Field/Value).
 
+### Screenshot placement (required)
+
+- **Keep every user-supplied UI screenshot in the article** (no orphan files).
+- Put **all** screenshots in a main **Screenshots** library using `<div class="shot-slideshow">` (left/right arrows + swipe).
+- **Also** place matching shots **inline** where they fit, using `shot-slideshow` (or `shot-grid` if only 1–2 images):
+  - **login / register** under Register & Login
+  - **deposit / withdraw** under Deposit & Withdraw
+  - **customer support** under Support / Message Center
+  - bonuses / lobby extras under Bonuses when relevant
+- Inline repeats of gallery images are OK when they help the how-to steps.
+- If a category image is missing, skip that slot; never invent fake screenshots.
+
 ## Hard structure (follow in order)
 
 Use this skeleton. Section titles may be lightly renamed to fit the keyword, but **order and job of each block must stay**.
