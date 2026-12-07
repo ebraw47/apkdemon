@@ -5,7 +5,6 @@ import LandingFooter from "@/components/landing/LandingFooter";
 import LandingFaq from "@/components/landing/LandingFaq";
 import DownloadButtons from "@/components/landing/DownloadButtons";
 import FeatureBand from "@/components/landing/FeatureBand";
-import HomeNewsBanner from "@/components/landing/HomeNewsBanner";
 import FadeIn from "@/components/motion/FadeIn";
 import { StaggerContainer, StaggerItem } from "@/components/motion/Stagger";
 import { BRAND } from "@/lib/brand";
@@ -32,10 +31,6 @@ export default async function HomePage() {
             />
             <div className="absolute inset-0 bg-gradient-to-b from-background-top/85 via-background/55 to-background" />
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,rgba(5,12,10,0.55)_100%)]" />
-          </div>
-
-          <div className="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-6">
-            <HomeNewsBanner />
           </div>
 
           <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-16 text-center sm:px-6 sm:pb-20 md:pb-24">

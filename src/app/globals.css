@@ -3583,6 +3583,20 @@ body {
   color: #ff4d52;
 }
 
+.post-page-theme-red .post-content.entry-content .news-callout-label {
+  display: inline-block;
+  margin-right: 0.45rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background: #e31e24;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
 .post-page-theme-red .post-content.entry-content figure.shot img {
   border-color: rgba(227, 30, 36, 0.35);
 }
@@ -4111,67 +4125,6 @@ body {
   margin: -0.75em 0 1.5em;
   font-size: 0.9em;
   color: var(--muted, #9ca3af);
-}
-
-/* Homepage news ticker / banner */
-.home-news-banner {
-  margin-bottom: 0.75rem;
-  border: 1px solid rgba(227, 30, 36, 0.4);
-  border-radius: 1rem;
-  background: linear-gradient(
-    105deg,
-    rgba(227, 30, 36, 0.28),
-    rgba(10, 6, 6, 0.92) 48%,
-    rgba(0, 0, 0, 0.75)
-  );
-  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-  backdrop-filter: blur(10px);
-}
-
-.home-news-banner a {
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-  padding: 0.7rem 0.9rem;
-  color: #ffe4e4;
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-.home-news-banner a:hover {
-  color: #fff;
-}
-
-.home-news-banner-label {
-  flex-shrink: 0;
-  padding: 0.15rem 0.5rem;
-  border-radius: 999px;
-  background: #e31e24;
-  color: #fff;
-  font-size: 0.65rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.home-news-banner-text {
-  margin: 0;
-  font-size: 0.8125rem;
-  line-height: 1.45;
-}
-
-.home-news-banner-text strong {
-  color: #ff6b70;
-}
-
-@media (max-width: 640px) {
-  .home-news-banner a {
-    align-items: flex-start;
-  }
-
-  .home-news-banner-label {
-    margin-top: 0.2rem;
-  }
 }
 
 /* In-app payment method board */
