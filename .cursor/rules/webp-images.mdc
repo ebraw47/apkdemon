@@ -8,4 +8,5 @@ alwaysApply: true
 - If the user provides PNG, JPG, or JPEG (logos, screenshots, OG covers, icons), **convert to `.webp`** before saving under `public/images/posts/{slug}/`.
 - Reference **only `.webp`** paths in post frontmatter and markdown.
 - Do not leave PNG/JPG assets in the post folder when WebP conversion is possible (Pillow/cwebp/etc.).
-- Prefer quality ~90–92 for logos/screenshots; keep dimensions sensible for mobile.
+- Prefer quality ~88–92 for logos; ~78–85 for screenshots; resize phone screenshots to ~720px wide.
+- **Smooth posts:** never add scroll-driven transforms on screenshot libraries; every APK guide must stay smooth on mobile.

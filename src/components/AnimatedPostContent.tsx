@@ -1,8 +1,6 @@
 "use client";
 
-import { animate, useReducedMotion } from "framer-motion";
 import { useEffect, useRef } from "react";
-import { easeOut } from "@/lib/motion";
 
 interface AnimatedPostContentProps {
   html: string;
@@ -12,14 +10,15 @@ interface AnimatedPostContentProps {
 /**
  * Renders post HTML with:
  * - Working FAQ accordion toggles (legacy Kadence markup still supported)
- * - Scroll-in Framer Motion on each top-level content block
+ * - Screenshot slideshow prev/next controls
+ *
+ * No scroll-driven transforms — image-heavy APK guides must stay smooth on mobile.
  */
 export default function AnimatedPostContent({
   html,
   className = "",
 }: AnimatedPostContentProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const root = rootRef.current;
@@ -35,8 +34,8 @@ export default function AnimatedPostContent({
       const startOpen = Number(wrap.getAttribute("data-start-open") ?? "-1");
       const panes = Array.from(
         wrap.querySelectorAll<HTMLElement>(
-          ":scope > .wp-block-kadence-pane, :scope > .kt-accordion-pane"
-        )
+          ":scope > .wp-block-kadence-pane, :scope > .kt-accordion-pane",
+        ),
       );
 
       const setPaneOpen = (pane: HTMLElement, open: boolean) => {
@@ -60,7 +59,7 @@ export default function AnimatedPostContent({
 
         header.setAttribute(
           "aria-expanded",
-          pane.classList.contains("kt-accordion-pane-active") ? "true" : "false"
+          pane.classList.contains("kt-accordion-pane-active") ? "true" : "false",
         );
 
         const onClick = (event: Event) => {
@@ -83,6 +82,18 @@ export default function AnimatedPostContent({
   useEffect(() => {
     const root = rootRef.current;
     if (!root) return;
+
+    root.querySelectorAll<HTMLImageElement>("img").forEach((img, index) => {
+      if (!img.hasAttribute("loading")) {
+        img.loading = index < 2 ? "eager" : "lazy";
+      }
+      if (!img.hasAttribute("decoding")) {
+        img.decoding = "async";
+      }
+      if (!img.hasAttribute("fetchpriority") && index === 0) {
+        img.fetchPriority = "high";
+      }
+    });
 
     const cleanups: Array<() => void> = [];
 
@@ -121,7 +132,8 @@ export default function AnimatedPostContent({
 
       const syncDisabled = () => {
         const max = track.scrollWidth - track.clientWidth - 4;
-        const scrollable = max > 8 || track.querySelectorAll("figure.shot").length > 1;
+        const scrollable =
+          max > 8 || track.querySelectorAll("figure.shot").length > 1;
         prev.disabled = track.scrollLeft <= 4;
         next.disabled = track.scrollLeft >= Math.max(max, 0);
         wrap.classList.toggle("is-scrollable", scrollable);
@@ -149,85 +161,6 @@ export default function AnimatedPostContent({
 
     return () => cleanups.forEach((fn) => fn());
   }, [html]);
-
-  useEffect(() => {
-    const root = rootRef.current;
-    if (!root || prefersReducedMotion) return;
-
-    /** Skip heavy media strips — transforming them tanks scroll on image-heavy posts. */
-    const shouldAnimate = (el: HTMLElement) => {
-      if (
-        el.classList.contains("shot-slideshow") ||
-        el.classList.contains("shot-slideshow-wrap") ||
-        el.classList.contains("shot-grid") ||
-        el.classList.contains("shot-slideshow-note") ||
-        el.tagName === "FIGURE"
-      ) {
-        return false;
-      }
-      if (el.querySelector(".shot-slideshow, .shot-grid, figure.shot")) {
-        return false;
-      }
-      return true;
-    };
-
-    const blocks = (Array.from(root.children) as HTMLElement[]).filter(
-      shouldAnimate,
-    );
-    if (blocks.length === 0) return;
-
-    blocks.forEach((el) => {
-      el.style.opacity = "0";
-      el.style.transform = "translateY(14px)";
-    });
-
-    const reveal = (el: HTMLElement, index: number) => {
-      el.style.willChange = "opacity, transform";
-      animate(
-        el,
-        { opacity: 1, y: 0 },
-        {
-          duration: 0.35,
-          delay: Math.min(index * 0.02, 0.12),
-          ease: easeOut,
-        },
-      ).then(() => {
-        el.style.willChange = "auto";
-        el.style.opacity = "";
-        el.style.transform = "";
-      });
-    };
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target as HTMLElement;
-          const index = blocks.indexOf(el);
-          reveal(el, index);
-          observer.unobserve(el);
-        });
-      },
-      { threshold: 0.05, rootMargin: "0px 0px -24px 0px" },
-    );
-
-    blocks.forEach((el) => observer.observe(el));
-
-    const fallback = window.setTimeout(() => {
-      blocks.forEach((el, index) => {
-        if (el.style.opacity === "0") reveal(el, index);
-      });
-    }, 2500);
-    return () => {
-      observer.disconnect();
-      window.clearTimeout(fallback);
-      blocks.forEach((el) => {
-        el.style.opacity = "";
-        el.style.transform = "";
-        el.style.willChange = "";
-      });
-    };
-  }, [html, prefersReducedMotion]);
 
   return (
     <div
