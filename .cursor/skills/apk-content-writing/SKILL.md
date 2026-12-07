@@ -50,7 +50,7 @@ Every new apkdemon keyword/post must feel visually distinct from the last ones. 
 ### Performance constraints
 
 - CSS variables + small gradients only; avoid `backdrop-filter` stacks, huge box-shadows, or animated backgrounds.
-- Prefer **WebP** screenshots; logo as padded PNG/`logo-v2.png` when Next image cache is an issue.
+- **Always ship WebP.** If the user uploads PNG/JPG/JPEG (logos, screenshots, OG, icons), convert them to `.webp` before saving under `public/images/posts/{slug}/` and reference only `.webp` in markdown/frontmatter. Do not leave PNG/JPG in the post asset folder unless a hard tooling limit blocks conversion (then convert as soon as possible).
 - No extra fonts per post; no particle canvases; no autoplay media in hero.
 - One featured logo + only the screenshots the user supplied.
 

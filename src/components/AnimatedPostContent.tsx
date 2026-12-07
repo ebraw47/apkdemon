@@ -154,26 +154,47 @@ export default function AnimatedPostContent({
     const root = rootRef.current;
     if (!root || prefersReducedMotion) return;
 
-    const blocks = Array.from(root.children) as HTMLElement[];
+    /** Skip heavy media strips — transforming them tanks scroll on image-heavy posts. */
+    const shouldAnimate = (el: HTMLElement) => {
+      if (
+        el.classList.contains("shot-slideshow") ||
+        el.classList.contains("shot-slideshow-wrap") ||
+        el.classList.contains("shot-grid") ||
+        el.classList.contains("shot-slideshow-note") ||
+        el.tagName === "FIGURE"
+      ) {
+        return false;
+      }
+      if (el.querySelector(".shot-slideshow, .shot-grid, figure.shot")) {
+        return false;
+      }
+      return true;
+    };
+
+    const blocks = (Array.from(root.children) as HTMLElement[]).filter(
+      shouldAnimate,
+    );
     if (blocks.length === 0) return;
 
     blocks.forEach((el) => {
       el.style.opacity = "0";
-      el.style.transform = "translateY(22px)";
-      el.style.willChange = "opacity, transform";
+      el.style.transform = "translateY(14px)";
     });
 
     const reveal = (el: HTMLElement, index: number) => {
+      el.style.willChange = "opacity, transform";
       animate(
         el,
         { opacity: 1, y: 0 },
         {
-          duration: 0.5,
-          delay: Math.min(index * 0.03, 0.24),
+          duration: 0.35,
+          delay: Math.min(index * 0.02, 0.12),
           ease: easeOut,
-        }
+        },
       ).then(() => {
         el.style.willChange = "auto";
+        el.style.opacity = "";
+        el.style.transform = "";
       });
     };
 
@@ -187,7 +208,7 @@ export default function AnimatedPostContent({
           observer.unobserve(el);
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -48px 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px -24px 0px" },
     );
 
     blocks.forEach((el) => observer.observe(el));

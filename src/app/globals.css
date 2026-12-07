@@ -4119,6 +4119,8 @@ body {
 .post-content.entry-content .shot-slideshow-wrap {
   position: relative;
   margin: 1.5em 0 1.85em;
+  content-visibility: auto;
+  contain-intrinsic-size: 100% 520px;
 }
 
 .post-content.entry-content .shot-slideshow {
@@ -4153,6 +4155,8 @@ body {
   width: 100%;
   max-width: none;
   height: auto;
+  content-visibility: auto;
+  contain-intrinsic-size: 260px 460px;
 }
 
 .post-content.entry-content .shot-slideshow-btn {
