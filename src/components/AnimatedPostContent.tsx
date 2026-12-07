@@ -121,9 +121,10 @@ export default function AnimatedPostContent({
 
       const syncDisabled = () => {
         const max = track.scrollWidth - track.clientWidth - 4;
+        const scrollable = max > 8 || track.querySelectorAll("figure.shot").length > 1;
         prev.disabled = track.scrollLeft <= 4;
-        next.disabled = track.scrollLeft >= max;
-        wrap.classList.toggle("is-scrollable", max > 8);
+        next.disabled = track.scrollLeft >= Math.max(max, 0);
+        wrap.classList.toggle("is-scrollable", scrollable);
       };
 
       const onPrev = () => scrollByPage(-1);

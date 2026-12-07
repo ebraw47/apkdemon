@@ -4123,10 +4123,12 @@ body {
 
 .post-content.entry-content .shot-slideshow {
   display: flex;
+  flex-wrap: nowrap;
   gap: 0.85rem;
   margin: 0;
   padding: 0.35rem 2.4rem 0.85rem;
   overflow-x: auto;
+  overflow-y: hidden;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
