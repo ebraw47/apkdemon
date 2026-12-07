@@ -1280,7 +1280,109 @@ body {
 
 .post-hero-theme-silver .btn-download-secondary {
   border-color: rgba(200, 200, 204, 0.4);
-  color: #d0d0d4;
+}
+
+/* 88EF — red / black / white */
+.post-hero-theme-red {
+  --hero-red: #e31e24;
+  --hero-red-bright: #ff4d52;
+  --hero-red-deep: #9b1216;
+  --hero-ink: #0a0606;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 70% 50% at 92% 0%, rgba(227, 30, 36, 0.22), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 8% 20%, rgba(255, 255, 255, 0.04), transparent 50%),
+    linear-gradient(165deg, #1a0c0c 0%, #100808 48%, #0a0606 100%);
+  border-color: rgba(227, 30, 36, 0.4);
+  box-shadow:
+    0 0 0 1px rgba(227, 30, 36, 0.1) inset,
+    0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+.post-hero-theme-red.post-hero-has-cover {
+  background: #0a0606;
+  min-height: 22rem;
+}
+
+@media (min-width: 640px) {
+  .post-hero-theme-red.post-hero-has-cover {
+    min-height: 26rem;
+  }
+}
+
+.post-hero-theme-red .post-hero-title {
+  color: #fff;
+}
+
+.post-hero-theme-red .post-hero-excerpt {
+  color: rgba(255, 230, 230, 0.78);
+}
+
+.post-hero-theme-red .post-hero-rating-score {
+  color: var(--hero-red-bright);
+}
+
+.post-hero-theme-red .post-hero-rating-meta {
+  color: rgba(255, 180, 180, 0.85);
+}
+
+.post-hero-theme-red .post-hero-fact {
+  border-color: rgba(227, 30, 36, 0.35);
+  background: linear-gradient(
+    145deg,
+    rgba(227, 30, 36, 0.16),
+    rgba(10, 6, 6, 0.95)
+  );
+}
+
+.post-hero-theme-red .post-hero-fact-label {
+  color: var(--hero-red-bright);
+}
+
+.post-hero-theme-red .post-hero-fact-value {
+  color: #fff;
+}
+
+.post-hero-theme-red .post-hero-age {
+  border-color: rgba(227, 30, 36, 0.4);
+  background: rgba(227, 30, 36, 0.12);
+  color: #ffc9c9;
+}
+
+.post-hero-theme-red .post-hero-age-badge {
+  background: linear-gradient(180deg, #ff4d52 0%, #e31e24 45%, #9b1216 100%);
+  color: #fff;
+}
+
+.post-hero-theme-red .btn-download-classy {
+  background: linear-gradient(180deg, #ff4d52 0%, #e31e24 45%, #9b1216 100%);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 22px rgba(227, 30, 36, 0.4);
+  font-weight: 700;
+}
+
+.post-hero-theme-red .btn-download-classy:hover {
+  background: linear-gradient(180deg, #ff6b70 0%, #ef2a30 45%, #b01418 100%);
+  filter: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 12px 28px rgba(227, 30, 36, 0.5);
+}
+
+.post-hero-theme-red .btn-download-secondary {
+  border-color: rgba(227, 30, 36, 0.45);
+  color: #ffb0b0;
+}
+
+.post-hero-theme-red .post-hero-logo {
+  background: #000;
+  border-radius: 1rem;
+  box-shadow: 0 0 0 1px rgba(227, 30, 36, 0.35);
 }
 
 /* Ludo333 — navy purple / indigo + gold Register/Login CTA */
@@ -3397,6 +3499,109 @@ body {
   filter: none;
 }
 
+/* Full post page — 88EF red / black / white */
+.post-page-theme-red {
+  --page-red: #e31e24;
+  --page-red-bright: #ff4d52;
+  --page-red-deep: #9b1216;
+  --page-ink: #0a0606;
+  --page-panel: rgba(16, 8, 8, 0.94);
+  --accent: #e31e24;
+  --accent-bright: #ff4d52;
+  --border: rgba(227, 30, 36, 0.18);
+  --border-strong: rgba(227, 30, 36, 0.38);
+  position: relative;
+  isolation: isolate;
+  border-radius: 1.25rem;
+  padding: 0.25rem 0 1.5rem;
+  background:
+    radial-gradient(ellipse 90% 40% at 50% -5%, rgba(227, 30, 36, 0.18), transparent 50%),
+    radial-gradient(ellipse 45% 28% at 100% 40%, rgba(255, 77, 82, 0.08), transparent 45%),
+    linear-gradient(180deg, rgba(40, 12, 12, 0.45) 0%, transparent 28%);
+}
+
+.post-page-theme-red .panel,
+.post-page-theme-red .post-hero-theme-red {
+  border-color: rgba(227, 30, 36, 0.32);
+}
+
+.post-page-theme-red a:not(.btn-download-classy):not([class*="bg-"]) {
+  color: var(--accent-bright);
+}
+
+.post-page-theme-red a:not(.btn-download-classy):not([class*="bg-"]):hover {
+  color: #fff;
+}
+
+.post-page-theme-red .post-content.entry-content a {
+  color: var(--accent-bright);
+  text-decoration-color: rgba(227, 30, 36, 0.4);
+}
+
+.post-page-theme-red .post-content.entry-content a:hover {
+  color: #fff;
+}
+
+.post-page-theme-red .post-content.entry-content h2 {
+  color: #fff;
+  box-shadow: inset 0 -1px 0 rgba(227, 30, 36, 0.35);
+  padding-bottom: 0.35em;
+}
+
+.post-page-theme-red .post-content.entry-content .post-toc {
+  border-color: rgba(227, 30, 36, 0.28);
+  background:
+    radial-gradient(ellipse 80% 70% at 100% 0%, rgba(227, 30, 36, 0.16), transparent 55%),
+    linear-gradient(165deg, rgba(40, 12, 12, 0.98), rgba(10, 6, 6, 0.99));
+  box-shadow:
+    0 0 0 1px rgba(227, 30, 36, 0.08) inset,
+    0 16px 40px rgba(0, 0, 0, 0.4);
+}
+
+.post-page-theme-red .post-content.entry-content .post-toc-label {
+  color: var(--accent-bright);
+}
+
+.post-page-theme-red .post-content.entry-content .post-toc a {
+  color: rgba(255, 230, 230, 0.88);
+}
+
+.post-page-theme-red .post-content.entry-content .post-toc a:hover {
+  color: #fff;
+}
+
+.post-page-theme-red .post-content.entry-content .news-callout {
+  border-color: rgba(227, 30, 36, 0.45);
+  background: linear-gradient(
+    135deg,
+    rgba(227, 30, 36, 0.16),
+    rgba(10, 6, 6, 0.92)
+  );
+}
+
+.post-page-theme-red .post-content.entry-content .news-callout strong {
+  color: #ff4d52;
+}
+
+.post-page-theme-red .post-content.entry-content figure.shot img {
+  border-color: rgba(227, 30, 36, 0.35);
+}
+
+.post-page-theme-red .btn-download-classy {
+  background: linear-gradient(180deg, #ff4d52 0%, #e31e24 45%, #9b1216 100%);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 22px rgba(227, 30, 36, 0.4);
+  font-weight: 700;
+}
+
+.post-page-theme-red .btn-download-classy:hover {
+  background: linear-gradient(180deg, #ff6b70 0%, #ef2a30 45%, #b01418 100%);
+  filter: none;
+}
+
 /* Full post page — Ludo333 navy purple + gold */
 .post-page-theme-purple {
   --page-purple: #404184;
@@ -3867,6 +4072,106 @@ body {
 
 .post-content.entry-content .news-callout strong {
   color: #a3e635;
+}
+
+/* Horizontal screenshot slideshow (scroll-snap) */
+.post-content.entry-content .shot-slideshow {
+  display: flex;
+  gap: 0.85rem;
+  margin: 1.5em 0 1.85em;
+  padding: 0.35rem 0.15rem 0.85rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+
+.post-content.entry-content .shot-slideshow::-webkit-scrollbar {
+  height: 6px;
+}
+
+.post-content.entry-content .shot-slideshow::-webkit-scrollbar-thumb {
+  background: rgba(227, 30, 36, 0.45);
+  border-radius: 999px;
+}
+
+.post-content.entry-content .shot-slideshow figure.shot {
+  flex: 0 0 min(72vw, 260px);
+  margin: 0;
+  scroll-snap-align: start;
+}
+
+.post-content.entry-content .shot-slideshow figure.shot img {
+  width: 100%;
+  max-width: none;
+  height: auto;
+}
+
+.post-content.entry-content .shot-slideshow-note {
+  margin: -0.75em 0 1.5em;
+  font-size: 0.9em;
+  color: var(--muted, #9ca3af);
+}
+
+/* Homepage news ticker / banner */
+.home-news-banner {
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(227, 30, 36, 0.4);
+  border-radius: 1rem;
+  background: linear-gradient(
+    105deg,
+    rgba(227, 30, 36, 0.28),
+    rgba(10, 6, 6, 0.92) 48%,
+    rgba(0, 0, 0, 0.75)
+  );
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+}
+
+.home-news-banner a {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.7rem 0.9rem;
+  color: #ffe4e4;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.home-news-banner a:hover {
+  color: #fff;
+}
+
+.home-news-banner-label {
+  flex-shrink: 0;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  background: #e31e24;
+  color: #fff;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.home-news-banner-text {
+  margin: 0;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+}
+
+.home-news-banner-text strong {
+  color: #ff6b70;
+}
+
+@media (max-width: 640px) {
+  .home-news-banner a {
+    align-items: flex-start;
+  }
+
+  .home-news-banner-label {
+    margin-top: 0.2rem;
+  }
 }
 
 /* In-app payment method board */
