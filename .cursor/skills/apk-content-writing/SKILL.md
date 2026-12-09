@@ -51,6 +51,7 @@ Every new apkdemon keyword/post must feel visually distinct from the last ones. 
 
 - CSS variables + small gradients only; avoid `backdrop-filter` stacks, huge box-shadows, or animated backgrounds.
 - **Always ship WebP.** If the user uploads PNG/JPG/JPEG (logos, screenshots, OG, icons), convert them to `.webp` before saving under `public/images/posts/{slug}/` and reference only `.webp` in markdown/frontmatter. Do not leave PNG/JPG in the post asset folder unless a hard tooling limit blocks conversion (then convert as soon as possible).
+- **Never re-enable Next/Vercel Image Optimization** (`images.unoptimized` must stay `true` in `next.config.ts`). Paid optimizer 402s break WebP logos/cards site-wide.
 - **Smooth scroll on every post (required):** keep screenshot strips light — resize long phone shots to ~720px wide WebP (quality ~78–85), prefer `loading="lazy"` / `decoding="async"`, never animate/transform `.shot-slideshow` / `.shot-grid` / figures on scroll. Post body must not use heavy Framer scroll reveals.
 - No extra fonts per post; no particle canvases; no autoplay media in hero.
 - One featured logo + only the screenshots the user supplied.

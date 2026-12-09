@@ -5,11 +5,11 @@ const nextConfig: NextConfig = {
   allowedDevOrigins: ["127.0.0.1"],
   // Hide "X-Powered-By: Next.js"
   poweredByHeader: false,
+  // Serve static WebP/PNG directly. Vercel Image Optimization is returning
+  // 402 OPTIMIZED_IMAGE_REQUEST_PAYMENT_REQUIRED, which breaks cards/logos
+  // in browsers that hit /_next/image (especially WebP paths).
   images: {
-    formats: ["image/avif", "image/webp"],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    minimumCacheTTL: 60 * 60 * 24 * 30,
+    unoptimized: true,
   },
   async redirects() {
     return [
@@ -29,6 +29,15 @@ const nextConfig: NextConfig = {
           {
             key: "Content-Disposition",
             value: "attachment",
+          },
+        ],
+      },
+      {
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
           },
         ],
       },
