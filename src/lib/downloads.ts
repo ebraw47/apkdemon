@@ -15,7 +15,7 @@ export const DOWNLOAD_PLATFORMS: DownloadPlatform[] = [
     id: "android",
     label: "Android",
     shortLabel: "APK",
-    href: "#download-android",
-    description: "Direct APK for Android phones",
+    href: "#android-games",
+    description: "Browse Android casino game guides",
   },
 ];

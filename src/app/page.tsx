@@ -33,7 +33,7 @@ export default async function HomePage() {
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_20%,rgba(5,12,10,0.55)_100%)]" />
           </div>
 
-          <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-16 text-center sm:px-6 sm:pb-20 md:pb-24">
+          <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col justify-end px-5 pb-10 text-center sm:px-6 sm:pb-14 md:pb-16">
             <div className="mx-auto flex justify-center">
               <Image
                 src="/images/brand/apkdemon-logo-hero-fiery.webp"
@@ -41,46 +41,23 @@ export default async function HomePage() {
                 width={800}
                 height={409}
                 priority
-                sizes="(max-width: 640px) 280px, (max-width: 1024px) 420px, 520px"
-                className="h-auto w-[min(86vw,520px)] object-contain drop-shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
+                sizes="(max-width: 640px) 240px, (max-width: 1024px) 360px, 440px"
+                className="h-auto w-[min(72vw,440px)] object-contain drop-shadow-[0_12px_40px_rgba(0,0,0,0.65)]"
               />
             </div>
-            <h1 className="mx-auto mt-5 max-w-4xl font-display text-[2.35rem] font-bold leading-[1.05] tracking-tight text-white drop-shadow-[0_8px_32px_rgba(0,0,0,0.55)] sm:text-5xl md:text-6xl lg:text-[4.25rem]">
+            <h1 className="mx-auto mt-4 max-w-4xl font-display text-[2.1rem] font-bold leading-[1.05] tracking-tight text-white drop-shadow-[0_8px_32px_rgba(0,0,0,0.55)] sm:text-5xl md:text-6xl lg:text-[3.75rem]">
               Android APK guides for Pakistan
             </h1>
-            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg md:text-xl">
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">
               Clear install steps, wallet notes, and risk flags before you
               sideload — Android APK guides in one place.
             </p>
 
             <div
-              className="mx-auto mt-8 grid w-full max-w-lg grid-cols-2 gap-2.5 sm:gap-3"
+              className="mx-auto mt-6 flex w-full max-w-xs justify-center"
               id="download"
             >
-              <DownloadButtons layout="items" />
-              <Link
-                href="/games"
-                className="group flex h-full min-h-[3.5rem] items-center gap-2.5 rounded-2xl border border-white/20 bg-white/5 px-3 py-3 text-left text-white backdrop-blur-sm transition-colors hover:border-accent/70 hover:bg-white/10 sm:gap-3 sm:px-4 sm:py-3.5"
-              >
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-black/30 text-white sm:h-10 sm:w-10">
-                  <svg
-                    className="h-5 w-5"
-                    viewBox="0 0 24 24"
-                    fill="currentColor"
-                    aria-hidden
-                  >
-                    <path d="M21 6H3a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h7.5l1.1 1.65a1 1 0 0 0 1.66.03L15.5 18H21a1 1 0 0 0 1-1V7a1 1 0 0 0-1-1ZM8 14.5a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm1.5-3a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm3.5 1.5a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5Zm3.25-.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Zm1.75 1.75a.75.75 0 1 1 0-1.5.75.75 0 0 1 0 1.5Z" />
-                  </svg>
-                </span>
-                <span className="min-w-0">
-                  <span className="block text-[10px] font-medium uppercase tracking-[0.14em] text-white/55 sm:text-[11px]">
-                    Browse
-                  </span>
-                  <span className="block truncate text-xs font-bold text-white sm:text-sm">
-                    Games & categories
-                  </span>
-                </span>
-              </Link>
+              <DownloadButtons layout="hero" className="w-full max-w-xs" />
             </div>
           </div>
         </section>

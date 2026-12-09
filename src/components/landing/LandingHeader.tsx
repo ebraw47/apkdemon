@@ -5,7 +5,6 @@ import { getSiteName } from "@/lib/seo";
 
 const links = [
   { href: "/games", label: "Games" },
-  { href: "/apps", label: "Apps" },
   { href: "/blog", label: "Guides" },
   { href: "#faq", label: "FAQ" },
 ];

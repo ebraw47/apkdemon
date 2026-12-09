@@ -15,26 +15,8 @@ export type CategoryGroup = {
   children: CategoryLink[];
 };
 
-const APP_CHILDREN: Array<{ name: string; slug: string }> = [
-  { name: "Communication", slug: "communication" },
-  { name: "Entertainment", slug: "entertainment" },
-  { name: "Social", slug: "social" },
-  { name: "WhatsApp MODs", slug: "whatsapp-mods" },
-  { name: "Manga", slug: "manga" },
-  { name: "Photography", slug: "photography" },
-  { name: "Music", slug: "music" },
-  { name: "Personalization", slug: "personalization" },
-  { name: "Sports", slug: "sports" },
-  { name: "VPN", slug: "vpn" },
-  { name: "Tools", slug: "tools" },
-  { name: "Education", slug: "education" },
-  { name: "Finance", slug: "finance" },
-  { name: "Shopping", slug: "shopping" },
-];
-
-/** Keep Casino under Games and Music under Apps only. */
+/** Site is casino-only: no Apps catalog, no non-casino game genres. */
 const HIDDEN_CHILDREN: Record<string, Set<string>> = {
-  apps: new Set(["casino"]),
   games: new Set(["music-games", "music"]),
 };
 
@@ -45,21 +27,7 @@ function isHiddenChild(parentSlug: string, childSlug: string): boolean {
 }
 
 const GAME_CHILDREN: Array<{ name: string; slug: string }> = [
-  { name: "Action", slug: "action" },
-  { name: "Racing", slug: "racing" },
-  { name: "Simulation", slug: "simulation" },
-  { name: "Casual", slug: "casual" },
   { name: "Casino", slug: "casino-games" },
-  { name: "Sports", slug: "sports-games" },
-  { name: "Strategy", slug: "strategy" },
-  { name: "Arcade", slug: "arcade" },
-  { name: "Role Playing", slug: "role-playing" },
-  { name: "Trivia", slug: "trivia" },
-  { name: "Adventure", slug: "adventure" },
-  { name: "Card", slug: "card" },
-  { name: "Board", slug: "board" },
-  { name: "Shooting", slug: "shooting" },
-  { name: "Puzzle", slug: "puzzle" },
 ];
 
 /** Public URL segment. Games that share a name with apps use a -games slug. */
@@ -92,12 +60,6 @@ function toLink(
 }
 
 export const FALLBACK_CATEGORY_TREE: CategoryGroup[] = [
-  {
-    name: "Apps",
-    slug: "apps",
-    href: categoryHref("apps"),
-    children: APP_CHILDREN.map((item) => toLink(item.name, item.slug, "apps")),
-  },
   {
     name: "Games",
     slug: "games",

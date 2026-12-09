@@ -61,15 +61,12 @@ export default function CategoryDirectory({
       <div className="rounded-2xl border border-border bg-surface px-6 py-12 text-center">
         <p className="text-lg font-semibold text-white">No guides yet</p>
         <p className="mx-auto mt-2 max-w-md text-sm text-body">
-          New APK guides will appear here as they are published. Browse Apps
-          and Games categories anytime from the menu.
+          New APK guides will appear here as they are published. Browse Casino
+          games anytime from the menu.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
-          <Link href="/apps" className="btn-secondary rounded-xl px-5 py-2.5 text-sm">
-            Browse apps
-          </Link>
-          <Link href="/games" className="btn-secondary rounded-xl px-5 py-2.5 text-sm">
-            Browse games
+          <Link href="/games/casino" className="btn-secondary rounded-xl px-5 py-2.5 text-sm">
+            Browse casino games
           </Link>
         </div>
       </div>

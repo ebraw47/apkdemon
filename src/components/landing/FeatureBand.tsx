@@ -1,3 +1,4 @@
+import Image from "next/image";
 import FadeIn from "@/components/motion/FadeIn";
 
 interface FeatureBandProps {
@@ -23,6 +24,28 @@ const visualLabels: Record<FeatureBandProps["visual"], string> = {
   updates: "Kept current",
 };
 
+const visualImages: Record<
+  FeatureBandProps["visual"],
+  { src: string; alt: string }
+> = {
+  guides: {
+    src: "/images/landing/feature-guides.webp",
+    alt: "Editorial APK guide on a phone screen",
+  },
+  install: {
+    src: "/images/landing/feature-install.webp",
+    alt: "Android APK install checklist with shield",
+  },
+  wallets: {
+    src: "/images/landing/feature-wallets.webp",
+    alt: "Pakistan wallet and USDT payment tiles",
+  },
+  updates: {
+    src: "/images/landing/feature-updates.webp",
+    alt: "Guide refresh arrows around a phone document",
+  },
+};
+
 export default function FeatureBand({
   id,
   eyebrow,
@@ -31,6 +54,8 @@ export default function FeatureBand({
   visual,
   reverse = false,
 }: FeatureBandProps) {
+  const image = visualImages[visual];
+
   return (
     <FadeIn
       as="section"
@@ -61,7 +86,16 @@ export default function FeatureBand({
             <div className="rounded-full border border-white/20 bg-black/35 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-white/80 backdrop-blur">
               {visualLabels[visual]}
             </div>
-            <div className="h-28 w-28 rounded-[1.75rem] border border-white/20 bg-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur sm:h-36 sm:w-36" />
+            <div className="relative h-28 w-28 overflow-hidden rounded-[1.75rem] border border-white/20 bg-white/10 shadow-[0_20px_60px_rgba(0,0,0,0.45)] sm:h-36 sm:w-36">
+              <Image
+                src={image.src}
+                alt={image.alt}
+                fill
+                sizes="144px"
+                className="object-cover"
+                unoptimized
+              />
+            </div>
           </div>
         </div>
       </div>
