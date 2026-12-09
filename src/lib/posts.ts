@@ -100,7 +100,8 @@ type PostFrontmatter = {
     | "teal"
     | "brown"
     | "silver"
-    | "red";
+    | "red"
+    | "navy";
   heroCoverImage?: string;
   heroCoverImageAlt?: string;
   hideFeaturedOnHome?: boolean;
@@ -207,7 +208,8 @@ function parsePostFile(filePath: string, counts: Map<string, number>): Post | nu
       fm.heroTheme === "teal" ||
       fm.heroTheme === "brown" ||
       fm.heroTheme === "silver" ||
-      fm.heroTheme === "red"
+      fm.heroTheme === "red" ||
+      fm.heroTheme === "navy"
         ? fm.heroTheme
         : undefined,
     heroCoverImage: fm.heroCoverImage?.trim() || undefined,
