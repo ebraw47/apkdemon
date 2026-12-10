@@ -13,29 +13,28 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
-      { source: "/category/games", destination: "/games", permanent: true },
-      { source: "/category/casino", destination: "/games/casino", permanent: true },
+      // Soft-404 cleanup: casino-only catalog. Dead hubs/genres → /games/casino.
+      { source: "/games", destination: "/games/casino", permanent: true },
+      // Any non-casino /games/* (puzzle, action, shooting, …)
+      {
+        source: "/games/:slug((?!casino)[^/]+)",
+        destination: "/games/casino",
+        permanent: true,
+      },
       { source: "/apps", destination: "/games/casino", permanent: true },
       { source: "/apps/:path*", destination: "/games/casino", permanent: true },
+      { source: "/category/games", destination: "/games/casino", permanent: true },
+      { source: "/category/casino", destination: "/games/casino", permanent: true },
       { source: "/category/apps", destination: "/games/casino", permanent: true },
       { source: "/category/apps/:path*", destination: "/games/casino", permanent: true },
-      // Retired non-casino game genres → Casino only
-      { source: "/games/action", destination: "/games/casino", permanent: true },
-      { source: "/games/racing", destination: "/games/casino", permanent: true },
-      { source: "/games/simulation", destination: "/games/casino", permanent: true },
-      { source: "/games/casual", destination: "/games/casino", permanent: true },
-      { source: "/games/sports", destination: "/games/casino", permanent: true },
-      { source: "/games/strategy", destination: "/games/casino", permanent: true },
-      { source: "/games/arcade", destination: "/games/casino", permanent: true },
-      { source: "/games/role-playing", destination: "/games/casino", permanent: true },
-      { source: "/games/trivia", destination: "/games/casino", permanent: true },
-      { source: "/games/adventure", destination: "/games/casino", permanent: true },
-      { source: "/games/card", destination: "/games/casino", permanent: true },
-      { source: "/games/board", destination: "/games/casino", permanent: true },
-      { source: "/games/shooting", destination: "/games/casino", permanent: true },
-      { source: "/games/puzzle", destination: "/games/casino", permanent: true },
-      { source: "/games/music", destination: "/games/casino", permanent: true },
       { source: "/category/music-games", destination: "/games/casino", permanent: true },
+      // Legacy WP category slugs that are no longer in the catalog
+      {
+        source:
+          "/category/:slug((?!casino|casino-games|games)[^/]+)",
+        destination: "/games/casino",
+        permanent: true,
+      },
     ];
   },
   async headers() {

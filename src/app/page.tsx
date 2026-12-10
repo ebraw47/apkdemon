@@ -81,7 +81,7 @@ export default async function HomePage() {
                 </p>
               </div>
               <Link
-                href="/games"
+                href="/games/casino"
                 className="shrink-0 text-sm font-semibold text-accent-bright hover:text-white"
               >
                 Browse all games →

@@ -12,6 +12,8 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /_next/
+Disallow: /search
+Disallow: /search?
 
 User-agent: Amazonbot
 Disallow: /

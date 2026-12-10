@@ -11,5 +11,6 @@ export default async function LegacyCategoryRedirect({ params }: PageProps) {
   if (catalog?.entry.href) {
     redirect(catalog.entry.href);
   }
-  redirect("/");
+  // Deleted genres/apps → casino archive (avoids soft-404 empty pages)
+  redirect("/games/casino");
 }

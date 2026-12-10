@@ -4,7 +4,7 @@ import SearchBar from "@/components/SearchBar";
 import { getSiteName } from "@/lib/seo";
 
 const links = [
-  { href: "/games", label: "Games" },
+  { href: "/games/casino", label: "Games" },
   { href: "/blog", label: "Guides" },
   { href: "#faq", label: "FAQ" },
 ];

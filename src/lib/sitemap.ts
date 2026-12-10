@@ -78,7 +78,7 @@ export async function buildPagesSitemapEntries() {
   const staticRoutes = [
     { loc: siteUrl, lastmod: now, changefreq: "daily", priority: "1.0" },
     { loc: `${siteUrl}/blog`, lastmod: now, changefreq: "daily", priority: "0.9" },
-    { loc: `${siteUrl}/search`, lastmod: now, changefreq: "weekly", priority: "0.6" },
+    // /search intentionally omitted — utility page, noindex (soft-404 risk when empty)
     { loc: `${siteUrl}/about-us`, lastmod: now, changefreq: "monthly", priority: "0.7" },
     { loc: `${siteUrl}/who-we-are`, lastmod: now, changefreq: "monthly", priority: "0.6" },
     { loc: `${siteUrl}/contact-us`, lastmod: now, changefreq: "monthly", priority: "0.7" },
@@ -103,21 +103,26 @@ export async function buildPagesSitemapEntries() {
       priority: "0.8",
     }));
 
-    const categoryRoutes = getAllCategoryHrefs(tree).map((href) => ({
-      loc: `${siteUrl}${href}`,
-      lastmod: now,
-      changefreq: "weekly" as const,
-      priority: href === "/apps" || href === "/games" ? "0.7" : "0.6",
-    }));
+    // Skip thin parent hubs that 301 to /games/casino (/games, /apps).
+    const categoryRoutes = getAllCategoryHrefs(tree)
+      .filter((href) => href !== "/games" && href !== "/apps")
+      .map((href) => ({
+        loc: `${siteUrl}${href}`,
+        lastmod: now,
+        changefreq: "weekly" as const,
+        priority: href === "/games/casino" ? "0.7" : "0.6",
+      }));
 
     return [...staticRoutes, ...postRoutes, ...categoryRoutes];
   } catch {
-    const categoryRoutes = getAllCategoryHrefs().map((href) => ({
-      loc: `${siteUrl}${href}`,
-      lastmod: now,
-      changefreq: "weekly" as const,
-      priority: href === "/apps" || href === "/games" ? "0.7" : "0.6",
-    }));
+    const categoryRoutes = getAllCategoryHrefs()
+      .filter((href) => href !== "/games" && href !== "/apps")
+      .map((href) => ({
+        loc: `${siteUrl}${href}`,
+        lastmod: now,
+        changefreq: "weekly" as const,
+        priority: href === "/games/casino" ? "0.7" : "0.6",
+      }));
     return [...staticRoutes, ...categoryRoutes];
   }
 }

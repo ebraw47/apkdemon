@@ -105,6 +105,10 @@ export default async function CategoryArchive({
     children.length > 0
       ? []
       : await mergePinnedCategoryPosts(categorySlug, fetched);
+
+  // Soft-404 guard: empty leaf archives must not return 200 with "no posts".
+  if (children.length === 0 && posts.length === 0) notFound();
+
   const path = childPath ? `/${parentSlug}/${childPath}` : `/${parentSlug}`;
   const pageUrl = `${getSiteUrl().replace(/\/$/, "")}${path}`;
 
@@ -167,10 +171,6 @@ export default async function CategoryArchive({
             </ul>
           </FadeIn>
         )}
-
-        {children.length === 0 && posts.length === 0 ? (
-          <p className="mt-10 text-muted">No posts in this category yet.</p>
-        ) : null}
 
         {children.length === 0 && posts.length > 0 ? (
           <AnimatedPostGrid

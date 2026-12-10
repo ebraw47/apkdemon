@@ -17,18 +17,22 @@ export async function generateMetadata({
 }: PageProps): Promise<Metadata> {
   const { q } = await searchParams;
   const query = (q || "").trim();
-  if (!query) {
-    return buildSiteMetadata(
-      "Search",
-      "Search APK Demon guides for Android apps and games.",
-      "/search"
-    );
-  }
-  return buildSiteMetadata(
-    `Search: ${query}`,
-    `Results for “${query}” on APK Demon.`,
-    `/search?q=${encodeURIComponent(query)}`
-  );
+  const base = !query
+    ? buildSiteMetadata(
+        "Search",
+        "Search APK Demon guides for Android apps and games.",
+        "/search"
+      )
+    : buildSiteMetadata(
+        `Search: ${query}`,
+        `Results for “${query}” on APK Demon.`,
+        `/search?q=${encodeURIComponent(query)}`
+      );
+  // Search is a utility UI — keep it out of the index (empty/zero-result soft 404s).
+  return {
+    ...base,
+    robots: { index: false, follow: true },
+  };
 }
 
 export default async function SearchPage({ searchParams }: PageProps) {
