@@ -300,7 +300,7 @@ K9WIN’s strength is packaging: a clear black–gold home, Cricket Exchange bes
 
 ## Related casino guides
 
-More Pakistan JazzCash / EasyPaisa guides on APK Demon: **[Fomo7 Game APK](/fomo7)** (cricket exchange + sportsbooks), **[KB89 APK](/kb89)** (black–gold slots & referral agent), and **[88EF APK](/88ef)** (crash / cards earning-style lobby).
+More Pakistan JazzCash / EasyPaisa guides on APK Demon: **[KA777 Game APK](/ka777)**, **[Fomo7 Game APK](/fomo7)** (cricket exchange + sportsbooks), **[KB89 APK](/kb89)** (black–gold slots & referral agent), and **[88EF APK](/88ef)** (crash / cards earning-style lobby).
 
 ## Conclusion
 

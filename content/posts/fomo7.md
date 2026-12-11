@@ -286,7 +286,7 @@ Fomo7’s edge is packaging: a tiny **8.06 MB** APK, three login methods, cricke
 
 ## Related casino guides
 
-Comparing cricket-exchange lobbies? Read our **[K9WIN Game APK](/k9win)** guide (black–gold UI, JazzCash / EasyPaisa bank transfer) and the **[KB89 APK](/kb89)** walkthrough. For a lighter red earning-style lobby, see **[88EF APK](/88ef)**.
+Comparing cricket-exchange lobbies? Read our **[K9WIN Game APK](/k9win)** guide (black–gold UI, JazzCash / EasyPaisa bank transfer) and the **[KB89 APK](/kb89)** walkthrough. New light lobby: **[KA777 Game APK](/ka777)**. For a red earning-style lobby, see **[88EF APK](/88ef)**.
 
 ## Conclusion
 
