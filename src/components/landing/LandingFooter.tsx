@@ -1,5 +1,6 @@
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
+import FacebookIcon from "@/components/FacebookIcon";
 import { BRAND } from "@/lib/brand";
 import { getSiteName } from "@/lib/seo";
 import DownloadButtons from "@/components/landing/DownloadButtons";
@@ -37,6 +38,17 @@ export default function LandingFooter() {
                 className="text-accent-bright hover:text-white"
               >
                 {BRAND.email}
+              </a>
+            </p>
+            <p className="mt-3">
+              <a
+                href={BRAND.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="APK Demon on Facebook"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-accent-bright transition hover:border-accent hover:bg-white/5 hover:text-white"
+              >
+                <FacebookIcon className="h-5 w-5" />
               </a>
             </p>
           </div>

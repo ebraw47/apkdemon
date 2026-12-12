@@ -1,7 +1,9 @@
 import Link from "next/link";
 import BrandLogo from "@/components/BrandLogo";
+import FacebookIcon from "@/components/FacebookIcon";
 import type { CategoryGroup } from "@/lib/categories";
 import { FALLBACK_CATEGORY_TREE } from "@/lib/categories";
+import { BRAND } from "@/lib/brand";
 import { getSiteName } from "@/lib/seo";
 
 const footerLinks = {
@@ -42,6 +44,17 @@ export default function Footer({
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted">
               Editorial APK guides for Android apps and games in Pakistan —
               install paths, permissions, and risk flags on apkdemon.com.pk.
+            </p>
+            <p className="mt-4">
+              <a
+                href={BRAND.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="APK Demon on Facebook"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border/80 text-accent-bright transition hover:border-accent hover:bg-white/5 hover:text-white"
+              >
+                <FacebookIcon className="h-5 w-5" />
+              </a>
             </p>
           </div>
 
