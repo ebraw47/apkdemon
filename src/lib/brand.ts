@@ -7,6 +7,7 @@ export const BRAND = {
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "contact@apkdemon.com.pk",
   facebookUrl:
     "https://www.facebook.com/share/1cpjaUjvJC/?mibextid=wwXIfr",
+  linkedinUrl: "https://www.linkedin.com/in/apkdemon-site-177087456/",
   title: "APK Demon | Android APK Guides for Pakistan",
   description:
     "APK Demon publishes clear Android APK install guides for apps and games in Pakistan — steps, wallets, permissions, and risk notes before you sideload.",
