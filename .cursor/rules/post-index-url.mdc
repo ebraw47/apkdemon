@@ -1,0 +1,15 @@
+---
+description: Always give the live production post URL for Google index requests after new APK posts
+alwaysApply: true
+---
+
+# Post index URL (always)
+
+When you finish a **new APK post** (or the user asks for the link to request indexing):
+
+1. Always reply with the **live production URL** in this exact form:
+   `https://apkdemon.com.pk/{slug}`
+2. Do this in the same wrap-up message as the post summary — do not wait for the user to ask.
+3. Prefer the canonical non-www host (`apkdemon.com.pk`), matching `src/lib/brand.ts`.
+4. Localhost preview links are optional extras; the index URL must be the production one.
+5. If the post is not deployed yet, still give the production URL and note that indexing should wait until deploy is live.
