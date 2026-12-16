@@ -56,7 +56,7 @@ export interface Post {
   ogImage?: string;
   ogImageAlt?: string;
   appPlatform?: string;
-  /** Hero color theme — gold, amber, green, lime, blue, azure, pink, orange, maroon, purple, teal, brown, silver, red, navy */
+  /** Hero color theme — gold, amber, green, lime, blue, azure, pink, orange, maroon, purple, teal, brown, silver, red, navy, forest */
   heroTheme?:
     | "default"
     | "gold"
@@ -73,7 +73,8 @@ export interface Post {
     | "brown"
     | "silver"
     | "red"
-    | "navy";
+    | "navy"
+    | "forest";
   /** Full-bleed hero background image */
   heroCoverImage?: string;
   heroCoverImageAlt?: string;

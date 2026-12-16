@@ -1,0 +1,15 @@
+---
+description: Research APK keywords on .pk domains before writing posts
+globs: content/posts/**/*.md
+alwaysApply: false
+---
+
+# Keyword research before every new APK post
+
+When the user gives a **new keyword** (with or without ranking paste / screenshots):
+
+1. Search the open web for that keyword — especially **`.pk` / `.com.pk`** ranking pages (e.g. `KEYWORD Game APK site:.pk` / `site:.com.pk`).
+2. Note title angles, Additional Info numbers (version/size/Android), FAQ intents, and deposit/withdraw claims.
+3. Prefer **user screenshots + referral URL** for live UI facts over thin competitor fluff.
+4. Do not invent guaranteed earnings; keep 18+ / risk language for real-money apps.
+5. Still match homepage accent color from the user’s homepage screenshot when provided.
