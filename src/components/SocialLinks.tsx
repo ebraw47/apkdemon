@@ -2,8 +2,8 @@ import FacebookIcon from "@/components/FacebookIcon";
 import LinkedInIcon from "@/components/LinkedInIcon";
 import { BRAND } from "@/lib/brand";
 
-const linkClass =
-  "inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border text-accent-bright transition hover:border-accent hover:bg-white/5 hover:text-white";
+const shellClass =
+  "inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border transition hover:bg-white/5";
 
 type SocialLinksProps = {
   className?: string;
@@ -12,15 +12,15 @@ type SocialLinksProps = {
 };
 
 /**
- * Footer social row. Add new platforms in BRAND + icons here when ready.
+ * Footer social row. Icons use official brand colors (not site accent).
  */
 export default function SocialLinks({
   className = "mt-3 flex flex-wrap gap-2",
   mutedBorder = false,
 }: SocialLinksProps) {
-  const btnClass = mutedBorder
-    ? linkClass.replace("border-border", "border-border/80")
-    : linkClass;
+  const shell = mutedBorder
+    ? shellClass.replace("border-border", "border-border/80")
+    : shellClass;
 
   return (
     <div className={className}>
@@ -29,7 +29,7 @@ export default function SocialLinks({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="APK Demon on Facebook"
-        className={btnClass}
+        className={`${shell} text-[#1877F2] hover:border-[#1877F2]/50 hover:text-[#1877F2]`}
       >
         <FacebookIcon className="h-5 w-5" />
       </a>
@@ -38,7 +38,7 @@ export default function SocialLinks({
         target="_blank"
         rel="noopener noreferrer"
         aria-label="APK Demon on LinkedIn"
-        className={btnClass}
+        className={`${shell} text-[#0A66C2] hover:border-[#0A66C2]/50 hover:text-[#0A66C2]`}
       >
         <LinkedInIcon className="h-5 w-5" />
       </a>

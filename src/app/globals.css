@@ -448,6 +448,21 @@ body {
     0 12px 28px rgba(0, 200, 83, 0.45);
 }
 
+/* Keep dark-green logos readable on green heroes (e.g. JD786) */
+.post-hero-theme-green .post-hero-logo {
+  background: #0a1210;
+  border-radius: 1.1rem;
+  box-shadow:
+    0 0 0 2px rgba(0, 230, 118, 0.55),
+    0 0 0 4px rgba(10, 18, 16, 0.95),
+    0 10px 28px rgba(0, 0, 0, 0.45);
+  padding: 0.35rem;
+}
+
+.post-hero-theme-green .post-hero-logo img {
+  border-radius: 0.85rem !important;
+}
+
 /* SBJ66 official teal hero (#264b5a) */
 .post-hero-theme-teal {
   --hero-teal: #264b5a;
