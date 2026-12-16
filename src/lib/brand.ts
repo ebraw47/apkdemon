@@ -9,6 +9,7 @@ export const BRAND = {
     "https://www.facebook.com/share/1cpjaUjvJC/?mibextid=wwXIfr",
   linkedinUrl: "https://www.linkedin.com/in/apkdemon-site-177087456/",
   youtubeUrl: "https://www.youtube.com/channel/UCVAYeXr9s9BZSdqgKIBPciQ",
+  twitterUrl: "https://x.com/apkdemon",
   title: "APK Demon | Android APK Guides for Pakistan",
   description:
     "APK Demon publishes clear Android APK install guides for apps and games in Pakistan — steps, wallets, permissions, and risk notes before you sideload.",

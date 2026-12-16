@@ -1,5 +1,6 @@
 import FacebookIcon from "@/components/FacebookIcon";
 import LinkedInIcon from "@/components/LinkedInIcon";
+import XIcon from "@/components/XIcon";
 import YouTubeIcon from "@/components/YouTubeIcon";
 import { BRAND } from "@/lib/brand";
 
@@ -42,6 +43,15 @@ export default function SocialLinks({
         className={`${shell} text-[#FF0000] hover:border-[#FF0000]/50 hover:text-[#FF0000]`}
       >
         <YouTubeIcon className="h-5 w-5" />
+      </a>
+      <a
+        href={BRAND.twitterUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="APK Demon on X (Twitter)"
+        className={`${shell} text-[#E7E9EA] hover:border-white/40 hover:text-white`}
+      >
+        <XIcon className="h-5 w-5" />
       </a>
       <a
         href={BRAND.linkedinUrl}
