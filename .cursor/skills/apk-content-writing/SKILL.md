@@ -39,13 +39,14 @@ Every new apkdemon keyword/post must feel visually distinct from the last ones. 
 
 ### How to pick colors
 
-1. Sample dominant UI from user screenshots/logo (button + bg hex).
-2. Prefer existing `heroTheme` if it already matches (gold, amber, green, lime, blue, azure, pink, orange, maroon, purple, teal, brown).
+1. **Homepage screenshot first (required when provided):** sample the focused brand accent — Deposit / Login / Register CTA, logo accent, or active bottom-nav — and match `heroTheme` + download CTA to that hex. Do not reuse the previous post’s theme by habit.
+2. Prefer existing `heroTheme` if it already matches (gold, amber, green, lime, blue, azure, pink, orange, maroon, purple, teal, brown). Example: bright electric Deposit blue (`~#1478e8` / `#2f9bff`) → `blue`, not muted teal `azure`.
 3. If none match, **add a new lightweight theme key** (e.g. `purple`) across:
    - `content/posts/{slug}.md` → `heroTheme: {key}`
    - `src/types/post.ts` + `src/lib/posts.ts` + `AnimatedPostHero.tsx` + `[slug]/page.tsx`
    - `src/app/globals.css` → `.post-hero-theme-{key}` + `.post-page-theme-{key}`
 4. Reuse class patterns from an existing theme block; only swap hex values and CTA style — do **not** invent new animation stacks or image filters.
+5. In the wrap-up, briefly note the sampled accent hex when a homepage shot was provided.
 
 ### Performance constraints
 

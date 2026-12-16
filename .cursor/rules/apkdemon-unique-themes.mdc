@@ -9,10 +9,18 @@ alwaysApply: false
 When the user gives a **new keyword** for an APK post:
 
 1. Give that post a **visually distinct** design from recent posts (hero, download button, TOC/tables/FAQ accents).
-2. Match colors to screenshots/logo when provided (sample button + background hex).
-3. Keep it **light**: CSS-only theme classes, small gradients, WebP images — no heavy animation, video, extra fonts, or large decorative assets.
-4. Reuse the existing theme pipeline (`heroTheme` + `.post-hero-theme-*` + `.post-page-theme-*`). Add a new theme key only when no current one fits.
-5. Content length for posts: **1000–1500 words** unless the user overrides.
+2. **Homepage accent is mandatory:** when the user uploads a game/app **homepage screenshot**, sample the focused brand accent (Deposit / Login / Register CTA, logo accent, active nav) and match `heroTheme` + CTA to that hex — do not guess from memory or reuse the last post’s theme by habit.
+3. Prefer existing `heroTheme` if it already matches the sampled accent; otherwise add a new lightweight theme key.
+4. Keep it **light**: CSS-only theme classes, small gradients, WebP images — no heavy animation, video, extra fonts, or large decorative assets.
+5. Reuse the existing theme pipeline (`heroTheme` + `.post-hero-theme-*` + `.post-page-theme-*`).
+6. Content length for posts: **1000–1500 words** unless the user overrides.
+
+## Color sampling checklist
+
+- Sample from homepage first (CTA button > logo accent > active tab).
+- Example: 999XL Deposit / Home blue ≈ `#1478e8` / `#2f9bff` → use `blue`, not muted teal `azure`.
+- Logo-only packs still count — sample dominant metallic / brand fill.
+- Note the chosen hex briefly in the wrap-up when a homepage shot was provided.
 
 # Mobile + desktop (always)
 
