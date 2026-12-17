@@ -1,31 +1,24 @@
 ---
-description: Unique lightweight page themes for each new APK keyword/post on apkdemon
-globs: content/posts/**/*.md,src/app/globals.css,src/components/AnimatedPostHero.tsx
-alwaysApply: false
+description: When screenshots are attached for a new APK post, sample UI colors and apply that heroTheme — never reuse the last post’s theme by habit
+alwaysApply: true
 ---
 
-# Unique themes per keyword
+# Screenshot → theme (mandatory on every new post)
 
-When the user gives a **new keyword** for an APK post:
+**User standing order:** When screenshots are attached for any **new keyword / APK post**, sample the brand colors from those shots and set `heroTheme` (hero, download CTA, TOC, tables, FAQ) to match — before writing the article.
 
-1. Give that post a **visually distinct** design from recent posts (hero, download button, TOC/tables/FAQ accents).
-2. **Homepage accent is mandatory:** when the user uploads a game/app **homepage screenshot**, sample the focused brand accent (Deposit / Login / Register CTA, logo accent, active nav) and match `heroTheme` + CTA to that hex — do not guess from memory or reuse the last post’s theme by habit.
-3. Prefer existing `heroTheme` if it already matches the sampled accent; otherwise add a new lightweight theme key.
-4. Keep it **light**: CSS-only theme classes, small gradients, WebP images — no heavy animation, video, extra fonts, or large decorative assets.
-5. Reuse the existing theme pipeline (`heroTheme` + `.post-hero-theme-*` + `.post-page-theme-*`).
-6. Content length for posts: **1000–1500 words** unless the user overrides.
+## How to pick
 
-## Color sampling checklist
+1. Prefer the **homepage** screenshot when provided.
+2. Sample in this order: **Deposit / Login / Register CTA** → logo fill/outline → active bottom-nav / tab underline.
+3. Map the sampled hex to an existing `heroTheme` (`gold`, `amber`, `green`, `lime`, `blue`, `azure`, `pink`, `orange`, `maroon`, `purple`, `teal`, `brown`, `silver`, `red`, `navy`, `forest`) — or add a new lightweight theme key if none fit.
+4. **Do not** reuse the previous post’s theme by habit. H79 gold ≠ automatic next-post gold if this brand’s CTA is blue/navy/green/etc.
+5. Logo-only packs still count — sample the dominant brand fill.
+6. In the wrap-up, briefly note the sampled accent hex when a homepage (or logo) shot was provided.
 
-- Sample from homepage first (CTA button > logo accent > active tab).
-- Example: 999XL Deposit / Home blue ≈ `#1478e8` / `#2f9bff` → use `blue`, not muted teal `azure`.
-- Logo-only packs still count — sample dominant metallic / brand fill.
-- Note the chosen hex briefly in the wrap-up when a homepage shot was provided.
+## Also keep
 
-# Mobile + desktop (always)
-
-- Design and verify **both** viewports — never ship desktop-only layouts.
-- Additional Info / markdown tables must stay readable on phones (stacked cards or no horizontal overflow).
-- Hero CTA, fact chips, shot grids, TOC, and tables must not clip, squeeze text, or force sideways scroll on ~375px width.
-- Prefer `table-layout: fixed` + `overflow-wrap` on desktop; stacked `tr` cards under `max-width: 639px`.
-- After UI/theme changes, mentally check: hero → Additional Info table → screenshots → deposit/withdraw sections on mobile.
+- Visually distinct from recent posts when two brands share a similar yellow — pick the closest distinct key (e.g. yellow CTA → `amber` vs deep gold → `gold`).
+- Light CSS-only themes only; WebP assets; no heavy animation/video.
+- Content length **1000–1500 words** unless the user overrides.
+- Mobile + desktop readable tables/CTAs/shot grids (no sideways squeeze on ~375px).
