@@ -196,8 +196,8 @@ appRequires: "Android N.N+"
 appPlatform: Android
 depositSummary: "{one line for chatbot — if real-money}"
 withdrawSummary: "{one line for chatbot — if real-money}"
-seoTitle: "{Name} APK Download for Android Pakistan | APK Demon"
-seoDescription: "{≤160 chars}"
+seoTitle: "{Name} APK Download for Android Pakistan | APK Demon"  # 30–65 chars
+seoDescription: "{120–160 chars — never under 120}"
 focusKeyword: "{keyword} apk"
 richSnippet: howto
 author: APK Demon
@@ -205,6 +205,10 @@ author: APK Demon
 ```
 
 Set `heroTheme` to a **unique** key for this brand (existing or newly added). Add `heroCoverImage` only when the user supplies cover art.
+
+## SEO 100 (mandatory before wrap-up)
+
+**User standing order:** every new post must score **100%** on the on-page checklist in `.cursor/rules/apkdemon-seo-100.mdc` (16/16). Especially: `seoDescription` **120–160** chars, keyword in title/slug/intro/H2/alts, 1000–1500 words, FAQ, internal links, 18+ for real-money. Fix any miss in the same turn — do not ship at 94/100.
 
 ## Research checklist before drafting
 
@@ -214,12 +218,14 @@ Set `heroTheme` to a **unique** key for this brand (existing or newly added). Ad
 - [ ] Deposit/withdraw reality (USDT, JazzCash maintenance, etc.) if casino
 - [ ] 18+ note if real-money
 - [ ] Brand colors sampled → unique `heroTheme` (hero + CTA + tables) without heavy assets
+- [ ] SEO checklist 16/16 (seoDescription length, keyword placement, word count)
 
 ## Output
 
 1. Write the full article in the structure above.
 2. If in this repo and user wants a post: create/update `content/posts/{slug}.md`.
-3. Reminder: chatbot auto-reads new posts — optional `depositSummary` / `withdrawSummary` improve answers.
+3. Verify SEO checklist **100/100** before wrap-up; fix misses immediately.
+4. Reminder: chatbot auto-reads new posts — optional `depositSummary` / `withdrawSummary` improve answers.
 
 ## Extra detail
 

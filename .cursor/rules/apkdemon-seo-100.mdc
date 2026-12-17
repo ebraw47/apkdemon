@@ -1,0 +1,35 @@
+---
+description: Every new APK post must pass a 100/100 on-page SEO checklist before wrap-up
+alwaysApply: true
+---
+
+# SEO score = 100 (mandatory on every new post)
+
+**User standing order:** Do not ship / wrap a new APK post until the on-page checklist below is **16/16 (100%)**. Fix misses in the same turn — do not leave “good enough” scores.
+
+## Checklist (all must pass)
+
+| # | Check | Pass rule |
+| --- | --- | --- |
+| 1 | Focus keyword set | `focusKeyword` in frontmatter (e.g. `{slug} apk` or `{name} game`) |
+| 2 | Keyword in `seoTitle` | Primary keyword / brand in `seoTitle` |
+| 3 | `seoTitle` length | **30–65** characters |
+| 4 | `seoDescription` length | **120–160** characters (hard — never ship under 120) |
+| 5 | Keyword in `seoDescription` | Brand / focus term appears |
+| 6 | Keyword in slug | Slug contains brand token |
+| 7 | Keyword in excerpt | Brand in `excerpt` |
+| 8 | Keyword in first ~100 words | Brand in opening body |
+| 9 | Keyword in an H2 | At least one `##` includes brand / keyword |
+| 10 | Word count | **1000–1500** body words (unless user overrides) |
+| 11 | FAQ | FAQ / Common Questions section present |
+| 12 | Internal links | At least one related post link |
+| 13 | Image alts | Every `<img>` has non-empty `alt` |
+| 14 | Brand in alts | Brand name in most screenshot alts |
+| 15 | 18+ note | Real-money posts include adults / responsible line |
+| 16 | Canonical-ready slug | Clean slug matching the index URL path |
+
+## Before wrap-up
+
+1. Run the checklist (script or manual count).
+2. If any miss → fix frontmatter/body immediately.
+3. In the wrap-up, you may briefly note **SEO 100/16** when useful; always give the production index URL.
