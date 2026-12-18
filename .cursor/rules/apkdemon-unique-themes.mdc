@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Screenshot → theme (mandatory on every new post)
 
-**User standing order:** When screenshots are attached for any **new keyword / APK post**, sample the brand colors from those shots and set `heroTheme` (hero, download CTA, TOC, tables, FAQ) to match — before writing the article.
+**User standing order:** When screenshots are attached for any **new keyword / APK post**, sample the brand colors from those shots and set `heroTheme` (hero, **download button**, TOC, tables, FAQ) to match — before writing the article. Download buttons must look different per brand (CTA color from homepage), not the same gold/green pill every time.
 
 ## How to pick
 

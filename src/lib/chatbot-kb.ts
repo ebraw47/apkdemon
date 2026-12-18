@@ -31,7 +31,7 @@ function gamesListReply(games: ChatGame[]): ChatReply {
   if (games.length === 0) {
     return {
       text: "No game guides are published yet. Check back soon, or browse Games in the menu.",
-      links: [{ label: "Browse games", href: "/games" }],
+      links: [{ label: "Browse games", href: "/games/casino" }],
     };
   }
 
@@ -54,7 +54,7 @@ function depositReply(q: string, games: ChatGame[]): ChatReply {
   if (games.length === 0) {
     return {
       text: "Deposit steps live inside each game app. Publish a guide under content/posts and I’ll pull the deposit notes automatically.",
-      links: [{ label: "Browse games", href: "/games" }],
+      links: [{ label: "Browse games", href: "/games/casino" }],
     };
   }
 

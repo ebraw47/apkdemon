@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { findCatalogCategory } from "@/lib/categories";
 
 interface PageProps {
@@ -11,6 +11,6 @@ export default async function LegacyCategoryRedirect({ params }: PageProps) {
   if (catalog?.entry.href) {
     redirect(catalog.entry.href);
   }
-  // Deleted genres/apps → casino archive (avoids soft-404 empty pages)
-  redirect("/games/casino");
+  // Deleted genres/apps: real 404 (not a soft-redirect to casino)
+  notFound();
 }

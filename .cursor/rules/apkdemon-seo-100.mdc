@@ -5,7 +5,7 @@ alwaysApply: true
 
 # SEO score = 100 (mandatory on every new post)
 
-**User standing order:** Do not ship / wrap a new APK post until the on-page checklist below is **16/16 (100%)**. Fix misses in the same turn — do not leave “good enough” scores.
+**User standing order:** Do not ship / wrap a new APK post until the on-page checklist below is **16/16 (100%)**. Fix misses in the same turn — do not leave “good enough” scores. Also research top `.pk` ranking pages for real size/version and useful angles before drafting (see `apk-keyword-research.mdc`). Aim for maximum SERP-ready quality; Google never guarantees ranking.
 
 ## Checklist (all must pass)
 

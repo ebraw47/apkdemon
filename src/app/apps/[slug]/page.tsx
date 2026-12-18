@@ -1,38 +1,23 @@
 import type { Metadata } from "next";
-import CategoryArchive, {
-  generateCategoryArchiveMetadata,
-} from "@/components/CategoryArchive";
-import {
-  categoryPathSegment,
-  getCategoryTree,
-  getChildPathSlugs,
-} from "@/lib/categories";
+import { notFound } from "next/navigation";
 
 export const revalidate = 60;
+/** No apps categories are published — every /apps/* slug is a hard 404. */
+export const dynamicParams = false;
 
 interface PageProps {
   params: Promise<{ slug: string }>;
 }
 
-export async function generateStaticParams() {
-  const catalog = getChildPathSlugs("apps");
-  try {
-    const tree = await getCategoryTree();
-    const live = tree
-      .find((group) => group.slug === "apps")
-      ?.children.map((child) => categoryPathSegment(child.slug, "apps")) ?? [];
-    return [...new Set([...catalog, ...live])].map((slug) => ({ slug }));
-  } catch {
-    return catalog.map((slug) => ({ slug }));
-  }
+/** Apps catalog removed — all /apps/* URLs are hard 404s (Soft 404 cleanup). */
+export function generateStaticParams() {
+  return [] as Array<{ slug: string }>;
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const { slug } = await params;
-  return generateCategoryArchiveMetadata({ parentSlug: "apps", childPath: slug });
+export async function generateMetadata(_props: PageProps): Promise<Metadata> {
+  return { robots: { index: false, follow: false } };
 }
 
-export default async function AppsCategoryPage({ params }: PageProps) {
-  const { slug } = await params;
-  return <CategoryArchive parentSlug="apps" childPath={slug} />;
+export default async function AppsCategoryPage(_props: PageProps) {
+  notFound();
 }

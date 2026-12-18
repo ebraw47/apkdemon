@@ -103,25 +103,26 @@ export async function buildPagesSitemapEntries() {
       priority: "0.8",
     }));
 
-    // Skip thin parent hubs that 301 to /games/casino (/games, /apps).
+    // Only index live category archives (casino). Dead /apps/* and non-casino
+    // /games/* return 404 and must stay out of the sitemap.
     const categoryRoutes = getAllCategoryHrefs(tree)
-      .filter((href) => href !== "/games" && href !== "/apps")
+      .filter((href) => href === "/games/casino")
       .map((href) => ({
         loc: `${siteUrl}${href}`,
         lastmod: now,
         changefreq: "weekly" as const,
-        priority: href === "/games/casino" ? "0.7" : "0.6",
+        priority: "0.7",
       }));
 
     return [...staticRoutes, ...postRoutes, ...categoryRoutes];
   } catch {
     const categoryRoutes = getAllCategoryHrefs()
-      .filter((href) => href !== "/games" && href !== "/apps")
+      .filter((href) => href === "/games/casino")
       .map((href) => ({
         loc: `${siteUrl}${href}`,
         lastmod: now,
         changefreq: "weekly" as const,
-        priority: href === "/games/casino" ? "0.7" : "0.6",
+        priority: "0.7",
       }));
     return [...staticRoutes, ...categoryRoutes];
   }

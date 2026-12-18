@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import CategoryArchive, {
   generateCategoryArchiveMetadata,
 } from "@/components/CategoryArchive";
 import {
   categoryPathSegment,
+  findCatalogChild,
   getCategoryTree,
   getChildPathSlugs,
 } from "@/lib/categories";
 
 export const revalidate = 60;
+/** Unknown genres (puzzle, action, …) → framework 404, not a soft page. */
+export const dynamicParams = false;
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -29,10 +33,15 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
+  if (!findCatalogChild("games", slug)) {
+    return { robots: { index: false, follow: false } };
+  }
   return generateCategoryArchiveMetadata({ parentSlug: "games", childPath: slug });
 }
 
 export default async function GamesCategoryPage({ params }: PageProps) {
   const { slug } = await params;
+  // Dead genres (puzzle, action, …) must 404 — not soft-redirect to casino.
+  if (!findCatalogChild("games", slug)) notFound();
   return <CategoryArchive parentSlug="games" childPath={slug} />;
 }

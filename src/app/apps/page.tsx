@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import CategoryArchive, {
-  generateCategoryArchiveMetadata,
-} from "@/components/CategoryArchive";
+import { notFound } from "next/navigation";
 
 export const revalidate = 60;
 
+/** Apps hub removed — hard 404 instead of empty/soft-redirect page. */
 export async function generateMetadata(): Promise<Metadata> {
-  return generateCategoryArchiveMetadata({ parentSlug: "apps" });
+  return { robots: { index: false, follow: false } };
 }
 
 export default function AppsPage() {
-  return <CategoryArchive parentSlug="apps" />;
+  notFound();
 }

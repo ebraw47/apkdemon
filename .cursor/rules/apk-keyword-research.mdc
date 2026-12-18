@@ -1,15 +1,37 @@
 ---
-description: Research APK keywords on .pk domains before writing posts
-globs: content/posts/**/*.md
-alwaysApply: false
+description: Before every new APK post — research top .pk ranking pages, grab size/version/useful content, match brand download CTA
+alwaysApply: true
 ---
 
-# Keyword research before every new APK post
+# Keyword research + facts (mandatory before every new post)
 
-When the user gives a **new keyword** (with or without ranking paste / screenshots):
+**User standing order (Dec 2026):** For each new keyword, search the **top-ranked `.pk` / `.com.pk` pages** for that keyword, grab useful content, and use real Additional Info when available. Download buttons must look brand-distinct via the sampled theme.
 
-1. Search the open web for that keyword — especially **`.pk` / `.com.pk`** ranking pages (e.g. `KEYWORD Game APK site:.pk` / `site:.com.pk`).
-2. Note title angles, Additional Info numbers (version/size/Android), FAQ intents, and deposit/withdraw claims.
-3. Prefer **user screenshots + referral URL** for live UI facts over thin competitor fluff.
-4. Do not invent guaranteed earnings; keep 18+ / risk language for real-money apps.
-5. Still match homepage accent color from the user’s homepage screenshot when provided.
+## Research (do this before drafting)
+
+1. Search open web: `{keyword} APK` / `{keyword} Game` especially `site:.pk` and `site:.com.pk`.
+2. Open / scrape the **top ranking** competitor pages (not just one thin result).
+3. Pull and reuse only what helps quality:
+   - **App size**, version, Android requirement (prefer these over inventing)
+   - Title / H1 angles, FAQ intents, deposit/withdraw claims
+   - Feature lists that match the live product
+4. **User screenshots + referral URL win** for live UI (login, deposit rails, bonuses). Competitor copy does not override screenshots.
+5. Never invent guaranteed earnings; keep 18+ / risk language for real-money apps.
+6. If ranking `.pk` pages disagree on size/version, prefer the most consistent cluster, or the user’s measured file size when they provide it (e.g. Finder “2.4 MB on disk”).
+
+## App size / version
+
+- Default source: top `.com.pk` / `.pk` keyword pages.
+- Fallback only if nothing usable: ask the user, or use a clearly marked plausible value and note uncertainty internally — do **not** habit-reuse “26 MB” / random sizes.
+- Keep `appSize`, Additional Info table, install steps, and `seoDescription` consistent.
+
+## Download button (must change with brand)
+
+- Sample homepage Deposit / Login / Register CTA → set `heroTheme` so the **Download APK button** color/gradient matches that brand.
+- Do **not** leave the previous post’s button look by habit (e.g. last post gold ≠ next post gold if this brand’s CTA is blue/red/green).
+- Hero + download CTA + TOC/tables stay on the same theme key.
+
+## SEO
+
+- Ship only when on-page checklist is **16/16 (100%)** — see `apkdemon-seo-100.mdc`.
+- On-page 100% is required; Google never guarantees ranking — maximize quality, uniqueness, and SERP-aligned content anyway.

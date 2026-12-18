@@ -63,7 +63,8 @@ export const FALLBACK_CATEGORY_TREE: CategoryGroup[] = [
   {
     name: "Games",
     slug: "games",
-    href: categoryHref("games"),
+    // Point hub nav at the live archive (thin /games redirects there too).
+    href: categoryHref("games", "casino-games"),
     children: GAME_CHILDREN.map((item) => toLink(item.name, item.slug, "games")),
   },
 ];

@@ -20,7 +20,8 @@ export default function PostColumn({
   href,
   posts,
 }: PostColumnProps) {
-  const viewAllHref = href ?? (categorySlug ? `/apps/${categorySlug}` : "/blog");
+  const viewAllHref =
+    href ?? (categorySlug ? `/games/${categorySlug}` : "/blog");
 
   return (
     <div>

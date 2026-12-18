@@ -53,11 +53,16 @@ export default function Footer({
                 {group.name}
               </p>
               <ul className="mt-4 space-y-2.5 text-sm">
-                <li>
-                  <Link href={group.href} className="hover:text-accent-bright transition-colors">
-                    All {group.name}
-                  </Link>
-                </li>
+                {group.children.length > 1 ? (
+                  <li>
+                    <Link
+                      href={group.href}
+                      className="hover:text-accent-bright transition-colors"
+                    >
+                      All {group.name}
+                    </Link>
+                  </li>
+                ) : null}
                 {group.children.slice(0, 7).map((link) => (
                   <li key={link.href}>
                     <Link href={link.href} className="hover:text-accent-bright transition-colors">

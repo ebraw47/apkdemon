@@ -16,12 +16,12 @@ When the user provides **only a keyword** (or keyword + a few facts), write a fu
 
 1. Read this skill fully before writing.
 2. Infer app name, category, and angle from the keyword.
-3. **Research the keyword on the open web before drafting** — especially `site:.pk` / `site:.com.pk` ranking pages and any official-looking host. Pull SERP title angles, Additional Info numbers, FAQ intents, and deposit/withdraw claims; prefer **user screenshots + referral** over thin competitor fluff, and never invent guaranteed earnings.
-4. If facts are missing (version, size, package, Android req, update date), invent **plausible** store-style values and keep them consistent in the Additional Info box and body — or ask only if the user said “use real data only”. Prefer values from the user’s ranking paste or verified `.pk` pages when they match the live UI.
+3. **Research top-ranked `.pk` / `.com.pk` pages before drafting** (mandatory). Search `{keyword} APK site:.pk` / `site:.com.pk`, open the strongest ranking pages, and grab useful content: **app size**, version, Android req, title angles, FAQ intents, deposit/withdraw claims. Prefer those Additional Info numbers over inventing.
+4. **App size source order:** (1) user-measured file size if given → (2) consensus from top `.pk` / `.com.pk` ranking pages → (3) only then a last-resort plausible value. Keep `appSize`, Additional Info, install steps, and `seoDescription` consistent. Prefer **user screenshots + referral** for live UI over competitor fluff; never invent guaranteed earnings.
 5. Prefer packaging as `content/posts/<slug>.md` for this repo when the user is building a site post (YAML frontmatter + markdown). Otherwise deliver clean markdown.
 6. For real-money / casino keywords: include **18+**, deposits/withdrawals notes, and responsible-play line. Do not invent guaranteed earnings.
 7. Keep **one primary download CTA** (frontmatter `downloadUrl` or a single Download heading). Avoid sprinkling extra outbound URLs in the body unless the user provides them.
-8. **Always ship a unique lightweight visual theme** for the new keyword (see Theme rules below) — hero, download button, tables/TOC — matched to screenshots/logo when provided.
+8. **Always ship a unique lightweight visual theme** for the new keyword (see Theme rules below) — hero, **download button**, tables/TOC — matched to screenshots/logo when provided. The Download CTA must visibly change with the brand (sample Deposit/Login/Register hex → `heroTheme`); never reuse the previous post’s button color by habit.
 
 ## Theme rules (unique per keyword — keep load light)
 
