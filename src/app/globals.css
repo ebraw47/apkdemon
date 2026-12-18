@@ -751,6 +751,115 @@ body {
   color: #e8ffc8;
 }
 
+/* VH777 — white lobby / modal UI + olive Login CTA (#9cbb04) */
+.post-hero-theme-olive {
+  --hero-olive: #9cbb04;
+  --hero-olive-deep: #7a9600;
+  --hero-olive-muted: #6b8208;
+  --hero-ink: #1a1a1a;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse 70% 50% at 92% 0%, rgba(156, 187, 4, 0.12), transparent 55%),
+    linear-gradient(165deg, #ffffff 0%, #f7f8f2 48%, #eef0e6 100%);
+  border-color: rgba(156, 187, 4, 0.35);
+  box-shadow:
+    0 0 0 1px rgba(156, 187, 4, 0.08) inset,
+    0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+.post-hero-theme-olive.post-hero-has-cover {
+  background: #ffffff;
+  min-height: 22rem;
+}
+
+@media (min-width: 640px) {
+  .post-hero-theme-olive.post-hero-has-cover {
+    min-height: 26rem;
+  }
+}
+
+.post-hero-theme-olive .post-hero-logo {
+  /* Dark plate so the white VH777 logo card does not blend into the white hero */
+  background: #121410;
+  border-radius: 1rem;
+  box-shadow:
+    0 0 0 2px rgba(156, 187, 4, 0.55),
+    0 0 0 4px rgba(18, 20, 16, 0.95),
+    0 10px 28px rgba(0, 0, 0, 0.2);
+  padding: 0.35rem;
+}
+
+.post-hero-theme-olive .post-hero-logo img {
+  border-radius: 0.85rem !important;
+}
+
+.post-hero-theme-olive .post-hero-title {
+  color: #121212;
+}
+
+.post-hero-theme-olive .post-hero-excerpt {
+  color: rgba(26, 26, 26, 0.68);
+}
+
+.post-hero-theme-olive .post-hero-rating-score {
+  color: var(--hero-olive-deep);
+}
+
+.post-hero-theme-olive .post-hero-rating-meta {
+  color: var(--hero-olive-muted);
+}
+
+.post-hero-theme-olive .post-hero-fact {
+  border-color: rgba(156, 187, 4, 0.35);
+  background: linear-gradient(145deg, rgba(156, 187, 4, 0.1), #ffffff 70%);
+}
+
+.post-hero-theme-olive .post-hero-fact-label {
+  color: var(--hero-olive-deep);
+}
+
+.post-hero-theme-olive .post-hero-fact-value {
+  color: #121212;
+}
+
+.post-hero-theme-olive .post-hero-age {
+  border-color: rgba(156, 187, 4, 0.4);
+  background: rgba(156, 187, 4, 0.1);
+  color: var(--hero-olive-muted);
+}
+
+.post-hero-theme-olive .post-hero-age-badge {
+  background: #9cbb04;
+  color: #ffffff;
+}
+
+/* Solid CTA — matches VH777 Login (olive + white label) */
+.post-hero-theme-olive .btn-download-classy {
+  background: #9cbb04;
+  color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 22px rgba(156, 187, 4, 0.28);
+  font-weight: 700;
+}
+
+.post-hero-theme-olive .btn-download-classy:hover {
+  background: #aecc14;
+  filter: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 12px 28px rgba(156, 187, 4, 0.38);
+}
+
+.post-hero-theme-olive .btn-download-secondary {
+  border-color: rgba(156, 187, 4, 0.45);
+  color: var(--hero-olive-deep);
+  background: #ffffff;
+}
+
 /* 888PKR-style sky / royal blue hero (matches in-app light-blue lobby) */
 .post-hero-theme-blue {
   --hero-blue: #2f9bff;
@@ -2348,6 +2457,265 @@ body {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.28),
     0 12px 28px rgba(144, 216, 80, 0.4);
+}
+
+/* Full post page — VH777 white UI + olive accents (#9cbb04) */
+.post-page-theme-olive {
+  --page-olive: #9cbb04;
+  --page-olive-deep: #7a9600;
+  --page-olive-soft: #6b8208;
+  --page-ink: #1a1a1a;
+  --page-panel: #ffffff;
+  --accent: #9cbb04;
+  --accent-bright: #7a9600;
+  --border: rgba(156, 187, 4, 0.18);
+  --border-strong: rgba(156, 187, 4, 0.32);
+  --surface: #ffffff;
+  --surface-raised: #f4f6ec;
+  --foreground: #121212;
+  --body: #1f1f1f;
+  --muted: #6b8208;
+  position: relative;
+  isolation: isolate;
+  border-radius: 1.25rem;
+  padding: 0.75rem 0.85rem 1.75rem;
+  background:
+    radial-gradient(ellipse 90% 40% at 50% -5%, rgba(156, 187, 4, 0.1), transparent 50%),
+    linear-gradient(180deg, #ffffff 0%, #f7f8f2 100%);
+  color: #1a1a1a;
+  box-shadow: 0 0 0 1px rgba(156, 187, 4, 0.16);
+}
+
+.post-page-theme-olive .panel,
+.post-page-theme-olive .post-hero-theme-olive {
+  border-color: rgba(156, 187, 4, 0.28);
+}
+
+.post-page-theme-olive a:not(.btn-download-classy):not([class*="bg-"]) {
+  color: var(--page-olive-deep);
+}
+
+.post-page-theme-olive a:not(.btn-download-classy):not([class*="bg-"]):hover {
+  color: #121212;
+}
+
+.post-page-theme-olive .post-content.entry-content {
+  color: #1f1f1f;
+}
+
+.post-page-theme-olive .post-content.entry-content p,
+.post-page-theme-olive .post-content.entry-content li,
+.post-page-theme-olive .post-content.entry-content td,
+.post-page-theme-olive .post-content.entry-content dd,
+.post-page-theme-olive .post-content.entry-content figcaption,
+.post-page-theme-olive .post-content.entry-content .faq-answer,
+.post-page-theme-olive .post-content.entry-content .shot-slideshow-note {
+  color: #1f1f1f;
+}
+
+.post-page-theme-olive .post-content.entry-content a {
+  color: var(--page-olive-deep);
+  text-decoration-color: rgba(156, 187, 4, 0.4);
+}
+
+.post-page-theme-olive .post-content.entry-content a:hover {
+  color: #121212;
+}
+
+.post-page-theme-olive .post-content.entry-content h1,
+.post-page-theme-olive .post-content.entry-content h2,
+.post-page-theme-olive .post-content.entry-content h3,
+.post-page-theme-olive .post-content.entry-content h4 {
+  color: #121212;
+}
+
+.post-page-theme-olive .post-content.entry-content h2 {
+  box-shadow: inset 0 -1px 0 rgba(156, 187, 4, 0.28);
+  padding-bottom: 0.35em;
+}
+
+.post-page-theme-olive .post-content.entry-content strong {
+  color: #121212;
+}
+
+.post-page-theme-olive .post-content.entry-content .post-toc {
+  border-color: rgba(156, 187, 4, 0.22);
+  background: linear-gradient(160deg, rgba(156, 187, 4, 0.08), #ffffff 42%);
+  box-shadow: 0 0 0 1px rgba(156, 187, 4, 0.05) inset;
+}
+
+.post-page-theme-olive .post-content.entry-content .post-toc-label {
+  color: var(--page-olive-deep);
+}
+
+.post-page-theme-olive .post-content.entry-content .post-toc-label::before {
+  background: var(--page-olive);
+}
+
+.post-page-theme-olive .post-content.entry-content .post-toc-list a {
+  border-color: rgba(156, 187, 4, 0.18);
+  background: #ffffff;
+  color: #1a1a1a;
+}
+
+.post-page-theme-olive .post-content.entry-content .post-toc-list a:hover {
+  border-color: rgba(156, 187, 4, 0.45);
+  color: #121212;
+  background: rgba(156, 187, 4, 0.08);
+}
+
+.post-page-theme-olive .post-content.entry-content .post-toc-list a::before {
+  background: var(--page-olive);
+}
+
+.post-page-theme-olive .post-content.entry-content .method-card {
+  border-color: rgba(156, 187, 4, 0.22);
+  background: linear-gradient(
+    165deg,
+    rgba(156, 187, 4, 0.08),
+    #ffffff
+  );
+}
+
+.post-page-theme-olive .post-content.entry-content .method-card:hover {
+  border-color: rgba(156, 187, 4, 0.42);
+}
+
+.post-page-theme-olive .post-content.entry-content .method-card-hot {
+  border-color: rgba(156, 187, 4, 0.5);
+  box-shadow: 0 0 0 1px rgba(156, 187, 4, 0.1) inset;
+}
+
+.post-page-theme-olive .post-content.entry-content .method-badge-hot {
+  background: rgba(156, 187, 4, 0.14);
+  color: var(--page-olive-deep);
+  border-color: rgba(156, 187, 4, 0.35);
+}
+
+.post-page-theme-olive .post-content.entry-content .method-badge-live {
+  background: rgba(156, 187, 4, 0.1);
+  color: var(--page-olive-deep);
+  border-color: rgba(156, 187, 4, 0.3);
+}
+
+.post-page-theme-olive .post-content.entry-content .faq-item {
+  border-color: rgba(156, 187, 4, 0.2);
+  background: #ffffff;
+}
+
+.post-page-theme-olive .post-content.entry-content .faq-item[open] {
+  border-color: rgba(156, 187, 4, 0.36);
+  box-shadow: 0 0 0 1px rgba(156, 187, 4, 0.08) inset;
+}
+
+.post-page-theme-olive .post-content.entry-content .faq-item summary {
+  color: #121212;
+}
+
+.post-page-theme-olive .post-content.entry-content .faq-item summary::after {
+  color: var(--page-olive-deep);
+}
+
+.post-page-theme-olive .post-content.entry-content .shot figcaption {
+  color: rgba(107, 130, 8, 0.9);
+}
+
+.post-page-theme-olive .post-content.entry-content .news-callout {
+  border-color: rgba(156, 187, 4, 0.28);
+  background: rgba(156, 187, 4, 0.08);
+  color: #1a1a1a;
+}
+
+.post-page-theme-olive .post-content.entry-content table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border-radius: 0.85rem;
+  border: 1px solid rgba(156, 187, 4, 0.24);
+  background: #ffffff;
+}
+
+.post-page-theme-olive .post-content.entry-content thead th,
+.post-page-theme-olive .post-content.entry-content th {
+  background: linear-gradient(180deg, rgba(156, 187, 4, 0.18), rgba(156, 187, 4, 0.08));
+  color: var(--page-olive-deep);
+  border-bottom: 1px solid rgba(156, 187, 4, 0.28);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.post-page-theme-olive .post-content.entry-content td,
+.post-page-theme-olive .post-content.entry-content th {
+  border-color: rgba(156, 187, 4, 0.12);
+  padding: 0.7rem 0.9rem;
+  color: #1a1a1a;
+}
+
+.post-page-theme-olive .post-content.entry-content tbody tr:nth-child(even) td {
+  background: rgba(156, 187, 4, 0.05);
+}
+
+.post-page-theme-olive .post-content.entry-content tbody tr:hover td {
+  background: rgba(156, 187, 4, 0.09);
+}
+
+.post-page-theme-olive .rounded-2xl.border {
+  border-color: rgba(156, 187, 4, 0.24) !important;
+  background: linear-gradient(
+    145deg,
+    rgba(156, 187, 4, 0.08),
+    #ffffff 55%
+  ) !important;
+}
+
+.post-page-theme-olive .btn-download-classy {
+  background: #9cbb04;
+  color: #ffffff;
+  border-color: rgba(0, 0, 0, 0.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 8px 22px rgba(156, 187, 4, 0.28);
+  font-weight: 700;
+}
+
+.post-page-theme-olive .btn-download-classy:hover {
+  background: #aecc14;
+  filter: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 12px 28px rgba(156, 187, 4, 0.38);
+}
+
+/* Keep Additional Info / TOC / FAQ white end-to-end (not dark site cards) */
+.post-page-theme-olive .post-content.entry-content {
+  --surface: #ffffff;
+  --surface-raised: #f4f6ec;
+  --foreground: #121212;
+  --body: #1f1f1f;
+  --muted: #6b8208;
+  --muted-dim: #5a6e08;
+  --border: rgba(156, 187, 4, 0.2);
+  --border-strong: rgba(156, 187, 4, 0.35);
+}
+
+@media (max-width: 639px) {
+  .post-page-theme-olive .post-content.entry-content tr {
+    background: #ffffff !important;
+    border-color: rgba(156, 187, 4, 0.28) !important;
+    box-shadow: 0 1px 0 rgba(156, 187, 4, 0.06);
+  }
+
+  .post-page-theme-olive .post-content.entry-content tbody tr td:first-child,
+  .post-page-theme-olive .post-content.entry-content tbody tr th:first-child {
+    color: #6b8208 !important;
+  }
+
+  .post-page-theme-olive .post-content.entry-content tbody tr td:last-child,
+  .post-page-theme-olive .post-content.entry-content tbody tr th:last-child {
+    color: #121212 !important;
+  }
 }
 
 /* Full post page — SBJ66 official teal (#264b5a) for tables / TOC / FAQ / content */
