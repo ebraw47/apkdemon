@@ -11,7 +11,7 @@ alwaysApply: true
 
 1. Prefer the **homepage** screenshot when provided.
 2. Sample in this order: **Deposit / Login / Register CTA** → logo fill/outline → active bottom-nav / tab underline.
-3. Map the sampled hex to an existing `heroTheme` (`gold`, `amber`, `green`, `lime`, `olive`, `blue`, `azure`, `pink`, `orange`, `maroon`, `purple`, `teal`, `brown`, `silver`, `red`, `navy`, `forest`) — or add a new lightweight theme key if none fit.
+3. Map the sampled hex to an existing `heroTheme` (`gold`, `amber`, `green`, `lime`, `olive`, `jade`, `blue`, `azure`, `pink`, `orange`, `maroon`, `purple`, `teal`, `brown`, `silver`, `red`, `navy`, `forest`) — or add a new lightweight theme key if none fit.
 4. **Do not** reuse the previous post’s theme by habit. H79 gold ≠ automatic next-post gold if this brand’s CTA is blue/navy/green/etc.
 5. Logo-only packs still count — sample the dominant brand fill.
 6. In the wrap-up, briefly note the sampled accent hex when a homepage (or logo) shot was provided.

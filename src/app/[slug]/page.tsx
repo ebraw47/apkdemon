@@ -87,7 +87,9 @@ export default async function PostPage({ params }: PageProps) {
             ? "post-page-theme-lime"
             : post.heroTheme === "olive"
               ? "post-page-theme-olive"
-              : post.heroTheme === "teal"
+              : post.heroTheme === "jade"
+                ? "post-page-theme-jade"
+                : post.heroTheme === "teal"
               ? "post-page-theme-teal"
               : post.heroTheme === "brown"
                 ? "post-page-theme-brown"
@@ -142,6 +144,7 @@ export default async function PostPage({ params }: PageProps) {
             post.heroTheme === "green" ||
             post.heroTheme === "lime" ||
             post.heroTheme === "olive" ||
+            post.heroTheme === "jade" ||
             post.heroTheme === "blue" ||
             post.heroTheme === "azure" ||
             post.heroTheme === "pink" ||

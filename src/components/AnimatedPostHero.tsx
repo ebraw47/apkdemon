@@ -23,6 +23,7 @@ export type HeroTheme =
   | "green"
   | "lime"
   | "olive"
+  | "jade"
   | "blue"
   | "azure"
   | "pink"
@@ -74,6 +75,7 @@ function HeroStars({
     | "green"
     | "lime"
     | "olive"
+    | "jade"
     | "blue"
     | "azure"
     | "pink"
@@ -98,7 +100,9 @@ function HeroStars({
             ? "#90d850"
             : accent === "olive"
               ? "#9cbb04"
-              : accent === "blue"
+              : accent === "jade"
+                ? "#fadf37"
+                : accent === "blue"
               ? "#2f9bff"
               : accent === "azure"
                 ? "#2a8cbc"
@@ -134,7 +138,9 @@ function HeroStars({
             ? "#1a2410"
             : accent === "olive"
               ? "#d5d8c8"
-              : accent === "blue"
+              : accent === "jade"
+                ? "#1a3d2c"
+                : accent === "blue"
                 ? "#1a2a40"
               : accent === "azure"
                 ? "#1a2a38"
@@ -210,6 +216,7 @@ export default function AnimatedPostHero({
   const isGreen = theme === "green";
   const isLime = theme === "lime";
   const isOlive = theme === "olive";
+  const isJade = theme === "jade";
   const isBlue = theme === "blue";
   const isAzure = theme === "azure";
   const isPink = theme === "pink";
@@ -276,7 +283,9 @@ export default function AnimatedPostHero({
                       ? "lime"
                       : isOlive
                         ? "olive"
-                        : isBlue
+                        : isJade
+                          ? "jade"
+                          : isBlue
                           ? "blue"
                         : isAzure
                           ? "azure"
@@ -380,6 +389,7 @@ export default function AnimatedPostHero({
     isGreen ? "post-hero-theme-green" : "",
     isLime ? "post-hero-theme-lime" : "",
     isOlive ? "post-hero-theme-olive" : "",
+    isJade ? "post-hero-theme-jade" : "",
     isBlue ? "post-hero-theme-blue" : "",
     isAzure ? "post-hero-theme-azure" : "",
     isPink ? "post-hero-theme-pink" : "",

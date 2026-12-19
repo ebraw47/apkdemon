@@ -92,6 +92,7 @@ type PostFrontmatter = {
     | "green"
     | "lime"
     | "olive"
+    | "jade"
     | "blue"
     | "azure"
     | "pink"
@@ -202,6 +203,7 @@ function parsePostFile(filePath: string, counts: Map<string, number>): Post | nu
       fm.heroTheme === "green" ||
       fm.heroTheme === "lime" ||
       fm.heroTheme === "olive" ||
+      fm.heroTheme === "jade" ||
       fm.heroTheme === "blue" ||
       fm.heroTheme === "azure" ||
       fm.heroTheme === "pink" ||
