@@ -35,6 +35,7 @@ export type HeroTheme =
   | "brown"
   | "silver"
   | "red"
+  | "crimson"
   | "navy"
   | "forest";
 
@@ -88,6 +89,7 @@ function HeroStars({
     | "brown"
     | "silver"
     | "red"
+    | "crimson"
     | "navy"
     | "forest";
 }) {
@@ -124,8 +126,10 @@ function HeroStars({
                             ? "#f8a800"
                             : accent === "silver"
                               ? "#e8e8e8"
-                              : accent === "red"
+                                : accent === "red"
                                 ? "#ff4d52"
+                                : accent === "crimson"
+                                  ? "#ffe181"
                                 : accent === "navy"
                                   ? "#ff7a1a"
                                   : accent === "forest"
@@ -164,8 +168,10 @@ function HeroStars({
                             ? "#2a1810"
                             : accent === "silver"
                               ? "#2a2a2e"
-                              : accent === "red"
+                                : accent === "red"
                                 ? "#2a1012"
+                                : accent === "crimson"
+                                  ? "#3a120e"
                                 : accent === "navy"
                                   ? "#1a2438"
                                   : accent === "forest"
@@ -234,6 +240,7 @@ export default function AnimatedPostHero({
   const isBrown = theme === "brown";
   const isSilver = theme === "silver";
   const isRed = theme === "red";
+  const isCrimson = theme === "crimson";
   const isNavy = theme === "navy";
   const isForest = theme === "forest";
   const hasCover = Boolean(coverImage);
@@ -314,6 +321,8 @@ export default function AnimatedPostHero({
                                         ? "silver"
                                         : isRed
                                           ? "red"
+                                          : isCrimson
+                                            ? "crimson"
                                           : isNavy
                                             ? "navy"
                                             : isForest
@@ -410,6 +419,7 @@ export default function AnimatedPostHero({
     isBrown ? "post-hero-theme-brown" : "",
     isSilver ? "post-hero-theme-silver" : "",
     isRed ? "post-hero-theme-red" : "",
+    isCrimson ? "post-hero-theme-crimson" : "",
     isNavy ? "post-hero-theme-navy" : "",
     isForest ? "post-hero-theme-forest" : "",
     hasCover ? "post-hero-has-cover" : "",

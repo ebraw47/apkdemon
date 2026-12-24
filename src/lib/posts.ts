@@ -104,6 +104,7 @@ type PostFrontmatter = {
     | "brown"
     | "silver"
     | "red"
+    | "crimson"
     | "navy"
     | "forest";
   heroCoverImage?: string;
@@ -216,6 +217,7 @@ function parsePostFile(filePath: string, counts: Map<string, number>): Post | nu
       fm.heroTheme === "brown" ||
       fm.heroTheme === "silver" ||
       fm.heroTheme === "red" ||
+      fm.heroTheme === "crimson" ||
       fm.heroTheme === "navy" ||
       fm.heroTheme === "forest"
         ? fm.heroTheme
