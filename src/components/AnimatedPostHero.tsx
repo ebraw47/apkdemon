@@ -27,6 +27,7 @@ export type HeroTheme =
   | "blue"
   | "azure"
   | "pink"
+  | "magenta"
   | "orange"
   | "maroon"
   | "purple"
@@ -79,6 +80,7 @@ function HeroStars({
     | "blue"
     | "azure"
     | "pink"
+    | "magenta"
     | "orange"
     | "maroon"
     | "purple"
@@ -106,8 +108,10 @@ function HeroStars({
               ? "#2f9bff"
               : accent === "azure"
                 ? "#2a8cbc"
-                : accent === "pink"
+                  : accent === "pink"
                   ? "#e85a9b"
+                  : accent === "magenta"
+                    ? "#e907f1"
                   : accent === "orange"
                     ? "#ff9a4a"
                     : accent === "maroon"
@@ -146,6 +150,8 @@ function HeroStars({
                 ? "#1a2a38"
                 : accent === "pink"
                   ? "#2a1820"
+                  : accent === "magenta"
+                    ? "#2a102c"
                   : accent === "orange"
                     ? "#2a2418"
                     : accent === "maroon"
@@ -220,6 +226,7 @@ export default function AnimatedPostHero({
   const isBlue = theme === "blue";
   const isAzure = theme === "azure";
   const isPink = theme === "pink";
+  const isMagenta = theme === "magenta";
   const isOrange = theme === "orange";
   const isMaroon = theme === "maroon";
   const isPurple = theme === "purple";
@@ -291,6 +298,8 @@ export default function AnimatedPostHero({
                           ? "azure"
                           : isPink
                             ? "pink"
+                            : isMagenta
+                              ? "magenta"
                             : isOrange
                               ? "orange"
                               : isMaroon
@@ -393,6 +402,7 @@ export default function AnimatedPostHero({
     isBlue ? "post-hero-theme-blue" : "",
     isAzure ? "post-hero-theme-azure" : "",
     isPink ? "post-hero-theme-pink" : "",
+    isMagenta ? "post-hero-theme-magenta" : "",
     isOrange ? "post-hero-theme-orange" : "",
     isMaroon ? "post-hero-theme-maroon" : "",
     isPurple ? "post-hero-theme-purple" : "",
