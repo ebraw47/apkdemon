@@ -1,0 +1,30 @@
+---
+description: Use 2027 on new APK posts wherever a current year belongs
+alwaysApply: true
+---
+
+# Post year = 2027 (new posts)
+
+**User standing order (1 Jan 2027):** From now on, write **2027** on new posts wherever a current year belongs. Do not keep shipping **2026** on new guides.
+
+## Where to put 2027
+
+Use **2027** in new-post fields that currently take a year, including:
+
+- `title` and H1
+- `seoTitle`
+- `appVersion` when the value is a year label (`Latest 2027`)
+- Additional Info `Latest Version` when it is a year label
+- Body copy that says “latest 2026” or “Pakistan 2026”
+- OG cover text if a year is shown
+
+## Keep real dates as they are
+
+- Frontmatter `date` / `modified` stay the actual publish day (`2027-01-01`, etc.).
+- Do not rewrite old 2026 posts unless the user asks.
+- Do not invent a version number just to add 2027. If ranking pages disagree, keep `Latest 2027`.
+
+## Example
+
+`seoTitle: "UBR888 APK Download Pakistan 2027 | APK Demon"`
+`appVersion: "Latest 2027"`
